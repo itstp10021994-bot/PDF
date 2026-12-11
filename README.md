@@ -1,6 +1,17 @@
 # Xuất PDF có nền – Tân Phú
 
-## `index.html` – Xuất PDF có nền (dùng chính)
+## `index.html` – Đặt nền trường lên PDF (giữ nguyên 100% bản gốc)
+
+1. Trong Word: **Tệp → Lưu thành → PDF**.
+2. Tải một hoặc nhiều file PDF (hoặc ảnh chụp PNG/JPG) lên.
+3. Bấm **Tải tất cả (ZIP)** hoặc **Gộp tất cả thành 1 PDF**, hoặc **Tải PDF** cho từng file. Không cần hộp thoại in.
+
+Mỗi trang gốc được đặt nguyên vẹn lên nền (logo, chân trang, tông màu) như dán bản chụp, nhưng vẫn là
+PDF vector: chữ sắc nét, chọn/copy được. Tuỳ chọn: cho nền hiện xuyên vùng trắng của bản gốc, che bớt
+phần trên/dưới của trang gốc (để ẩn header/footer cũ), chỉ đặt nền ở trang đầu. Ảnh chụp được đặt vừa
+vùng giữa logo và chân trang. Dùng pdf-lib 1.17.1, JSZip 3.10.2.
+
+## `word.html` – Xuất PDF có nền trực tiếp từ file Word
 
 Tải lên **một hoặc nhiều file Word (.docx)** đã soạn chuẩn. App giữ nguyên câu chữ, font, cỡ chữ,
 lề, vị trí và chỗ ngắt trang như trong Word, chỉ đặt nền của trường (logo, chân trang, tông màu)
@@ -52,8 +63,10 @@ File được xử lý hoàn toàn trên máy, không tải lên đâu. Cần m�
 
 ## Cấu trúc
 
-- `index.html` – xuất PDF có nền, giữ nguyên bố cục Word (docx-preview 0.4.1, JSZip 3.10.2)
+- `index.html` – đặt nền lên PDF / ảnh
+- `word.html` – xuất PDF có nền từ file Word, giữ bố cục Word (docx-preview 0.4.1, JSZip 3.10.2)
 - `dinh-dang.html` – trình định dạng văn bản
+- `assets/letterhead.js` – cùng ảnh nền, nhúng base64 để chạy được khi mở file trực tiếp
 - `assets/letterhead.jpg` – nền trang (300 dpi) tách từ file PDF biểu phí: logo, tên trường,
   dải màu, mây, chân trang
 - `vendor/mammoth.browser.min.js` – thư viện đọc `.docx` (mammoth 1.13.1, BSD-2-Clause)
