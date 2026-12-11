@@ -529,8 +529,7 @@
       if (!content.children.length) { content.appendChild(node); content = newPage(); continue; }
       // giữ tiêu đề đi cùng nội dung phía sau
       const carry = [];
-      while (content.children.length > 1 && isHeading(content.lastElementChild)) carry.unshift(content.lastElementChild);
-      carry.forEach(c => c.remove());
+      while (content.children.length > 1 && isHeading(content.lastElementChild)) carry.unshift(content.removeChild(content.lastElementChild));
       content = newPage();
       queue.unshift(...carry, node);
     }
