@@ -14,24 +14,25 @@ màu xanh), chia trang A4 tự động và in / lưu thành PDF.
 File được xử lý hoàn toàn trên máy, không tải lên đâu. Cần mạng để tải font Google
 (nếu không có mạng, chữ dùng font dự phòng của máy).
 
-## Ứng dụng làm gì với file Word
+## Nguyên tắc: không thêm, không bớt chữ nào
 
-- **Bỏ** đầu trang (header), chân trang (footer) của file Word, cùng các thông tin trùng với nền
-  dán trong thân bài: logo, tên trường ở đầu, địa chỉ / hotline / website / fanpage, số trang gõ tay.
-- **Giữ đúng số thứ tự tự động** của Word (I., II., 1., 2., a), b), 1.1.…) bằng cách chuyển thành chữ.
-- Hai kiểu trình bày:
-  - *Hiện đại – theo mẫu biểu phí*: Be Vietnam Pro 11 pt, tiêu đề xanh navy.
-  - *Đúng thể thức văn bản hành chính (NĐ 30/2020/NĐ-CP)*: Times New Roman 13 pt, lề trái 30 mm,
-    phải 18 mm, thụt đầu dòng 1,27 cm, cách đoạn 6 pt, căn đều, chữ đen; khối quốc hiệu – tiêu ngữ,
-    tên cơ quan, số ký hiệu, địa danh ngày tháng, tên loại & trích yếu, nơi nhận, chức vụ và người ký
-    được trình bày theo thể thức; số trang ở giữa lề trên từ trang 2.
+- Chỉ dàn trang và xếp chữ lại: font, cỡ chữ, giãn dòng, lề, căn đều, thụt đầu dòng, in đậm tiêu đề,
+  bảng, chia trang A4.
+- Không thêm tiêu ngữ, quốc hiệu, gạch trang trí, số trang hay bất kỳ chữ nào (số trang chỉ có khi
+  bật ô "Đánh số trang"). Không đổi chữ thường ↔ chữ in hoa.
+- Header / footer của file Word không được đưa vào (nền mẫu đã có đầu trang, chân trang).
+- Số thứ tự tự động của Word (I., 1., a), 1.1.…) được giữ đúng như Word hiển thị.
+- Chỉ chỉnh khoảng trắng (bỏ khoảng trắng thừa, khoảng trắng trước dấu câu) nếu bật ô chuẩn hoá.
+- Sau mỗi lần dàn trang, app **tự so khớp từng ký tự** giữa các trang và file Word (bỏ qua khoảng trắng)
+  rồi hiện "✓ Nội dung giữ nguyên 100%". Nếu có chênh lệch sẽ hiện cảnh báo đỏ.
+- Ô "Xoá cả logo, địa chỉ, hotline… trùng với nền" mặc định TẮT; chỉ khi bật mới xoá các dòng đó.
 
-- Giữ: tiêu đề, đoạn văn, in đậm / nghiêng / gạch chân, danh sách gạch đầu dòng & đánh số,
-  bảng (kể cả ô gộp), hình ảnh, liên kết, căn giữa / căn phải.
-- Chỉnh lại: một kiểu chữ thống nhất, cỡ chữ & khoảng cách đều, tiêu đề màu xanh navy của mẫu,
-  bảng có hàng tiêu đề nền navy, số căn giữa, bỏ khoảng trắng / dòng trống thừa, sửa khoảng trắng
-  quanh dấu câu.
-- Tự chia trang A4: bảng dài được tách và lặp lại hàng tiêu đề, tiêu đề không bị bỏ lại cuối trang.
+## Hai kiểu trình bày
+
+- *Hiện đại – theo mẫu biểu phí*: Be Vietnam Pro 11 pt, tiêu đề xanh navy, bảng tiêu đề nền navy.
+- *Đúng thể thức văn bản hành chính (NĐ 30/2020/NĐ-CP)*: Times New Roman 13 pt, lề trái 30 mm, phải
+  18 mm, thụt đầu dòng 1,27 cm, cách đoạn 6 pt, căn đều, chữ đen; khối quốc hiệu – tiêu ngữ, nơi nhận,
+  chữ ký (nếu có sẵn trong file) được canh theo thể thức.
 
 ## Cấu trúc
 

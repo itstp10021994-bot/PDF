@@ -64,6 +64,11 @@
   .toolbar input{width:140px}
   .toolbar .grow{flex:1}
   #status{color:#5b6475}
+  .verify{font-weight:600;font-size:12.5px;padding:3px 9px;border-radius:20px}
+  .verify:empty{display:none}
+  .verify.ok{background:#e5f5ea;color:#1e6b38}
+  .verify.warn{background:#fff4e0;color:#8a5a00}
+  .verify.bad{background:#fde8e6;color:#b42318}
   .viewport{flex:1;overflow:auto;padding:28px 0 60px}
   #pages{transform-origin:top center;display:flex;flex-direction:column;align-items:center;gap:24px}
   .empty{margin:12vh auto 0;max-width:460px;text-align:center;color:#5b6475;font-size:15px;line-height:1.6}
@@ -89,10 +94,7 @@
   .doc .doc-title{font-size:calc(var(--fs) * 1.75);font-weight:700;text-align:center !important;margin:0 0 .15em;letter-spacing:.005em;text-transform:none}
   .doc .doc-title + .doc-title{margin-top:0}
   .doc .doc-subtitle{font-family:var(--head-font),var(--body-font),sans-serif;font-size:calc(var(--fs) * 1.2);font-weight:700;color:var(--hc);text-align:center;margin:0 0 .9em}
-  .doc .doc-subtitle.has-rule::after{content:"";display:block;width:28%;margin:.35em auto 0;border-top:1px solid currentColor}
-  .doc hr.short{width:28%;margin:-.4em auto .9em;border-top-color:var(--ink)}
-  .doc .pseudo-heading.lvl1{text-transform:uppercase}
-  .doc .pseudo-heading.sec{text-align:center;text-transform:uppercase}
+  .doc .pseudo-heading.sec{text-align:center}
   .doc .date-line{font-style:italic}
   .doc .noi-nhan,.doc .noi-nhan *{font-size:calc(var(--fs) * .92)}
   .doc .noi-nhan-list,.doc .noi-nhan-list *{font-size:calc(var(--fs) * .85);text-align:left}
@@ -102,7 +104,6 @@
   .doc table.layout.qh td{font-size:calc(var(--fs) * .95)}
   .doc table.layout .qh-line{font-weight:700;white-space:nowrap;font-size:calc(var(--fs) * .88);letter-spacing:-.005em}
   .doc table.layout .tn-line{font-weight:700}
-  .doc table.layout .tn-line::after,.doc table.layout .org-line::after{content:"";display:block;width:45%;margin:.15em auto .35em;border-top:1px solid currentColor}
   .doc table.layout .org-line{font-weight:700;white-space:nowrap;font-size:calc(var(--fs) * .88)}
   .doc table.layout.qh td{padding:0}
   .doc table.layout .sign-title{font-weight:700}
@@ -110,16 +111,16 @@
   .doc table.layout.sign{margin-top:1.2em}
   .doc table.layout.sign td.left,.doc table.layout.sign td.left p{text-align:left}
   /* thể thức NĐ 30/2020 */
-  html.nd30 .doc .doc-title{font-size:calc(var(--fs) * 1.08);text-transform:uppercase;margin-top:.6em}
+  html.nd30 .doc .doc-title{font-size:calc(var(--fs) * 1.08);margin-top:.6em}
   html.nd30 .doc .doc-subtitle{font-size:var(--fs);margin-bottom:1em}
-  html.nd30 .doc h1{font-size:calc(var(--fs) * 1.04);text-transform:uppercase}
+  html.nd30 .doc h1{font-size:calc(var(--fs) * 1.04)}
   html.nd30 .doc h2,html.nd30 .doc h3{font-size:var(--fs)}
   html.nd30 .doc .pseudo-heading{margin:.5em 0 .3em}
   html.nd30 .doc .pseudo-heading.body{text-indent:var(--indent)}
   html.nd30 .page .pno{top:9mm;bottom:auto;left:0;right:0;text-align:center;font-size:11pt;color:var(--ink)}
   .doc .title-gap{margin-bottom:1em}
   .doc .doc-title{color:var(--hc)}
-  .doc h1{font-size:calc(var(--fs) * 1.32);font-weight:700;margin:1em 0 .45em;text-transform:uppercase;letter-spacing:.01em}
+  .doc h1{font-size:calc(var(--fs) * 1.32);font-weight:700;margin:1em 0 .45em;letter-spacing:.01em}
   .doc h2{font-size:calc(var(--fs) * 1.16);font-weight:700;margin:.95em 0 .4em}
   .doc h3{font-size:calc(var(--fs) * 1.06);font-weight:700;margin:.85em 0 .35em}
   .doc h4,.doc h5,.doc h6{font-size:var(--fs);font-weight:700;margin:.8em 0 .3em}
@@ -231,7 +232,7 @@
 
   <fieldset>
     <legend>Trình bày</legend>
-    <label class="chk"><input type="checkbox" id="stripDup" checked> Bỏ đầu trang, chân trang &amp; thông tin trùng với nền (logo, tên trường, địa chỉ, số trang)</label>
+    <label class="chk"><input type="checkbox" id="stripDup"> Xoá cả logo, địa chỉ, hotline… trùng với nền nằm trong thân bài <small style="color:#b42318">(sẽ bớt chữ)</small></label>
     <label class="chk"><input type="checkbox" id="justify" checked> Căn đều hai bên đoạn văn</label>
     <label class="chk"><input type="checkbox" id="indent"> Thụt đầu dòng đoạn văn (1,27 cm)</label>
     <label class="chk"><input type="checkbox" id="navyHead" checked> Tiêu đề màu xanh navy</label>
@@ -252,6 +253,7 @@
 <main>
   <div class="toolbar">
     <span id="status">Chưa có tài liệu</span>
+    <span id="verify" class="verify"></span>
     <span class="grow"></span>
     <label>Thu phóng <input type="range" id="zoom" min="0.4" max="1.5" step="0.05" value="1"></label>
     <span id="zoomVal">100%</span>
@@ -392,13 +394,18 @@
         return p;
       })
     });
-    return result.value;
+    const w = document.createElement('div'); w.innerHTML = result.value;
+    w.querySelectorAll('a[href^="#footnote-ref"],a[href^="#endnote-ref"]').forEach(a => a.remove());
+    w.querySelectorAll('sup > a[href^="#footnote-"],sup > a[href^="#endnote-"]').forEach(a => { a.textContent = a.textContent.replace(/^\[(.*)\]$/, '$1'); });
+    return w.innerHTML;
   }
 
   /* ---------- Clean-up & styling ---------- */
   const BLOCK_SEL = 'p,h1,h2,h3,h4,h5,h6,li,td,th,blockquote';
   const HEAD_SEL = 'h1,h2,h3,h4,h5,h6,.pseudo-heading,.doc-title,.doc-subtitle';
 
+  const squash = s => (s || '').replace(/[\s\u00a0\u200b\u2063]+/g, '');
+  const countWords = s => ((s || '').match(/[\p{L}\p{N}]+/gu) || []).length;
   function textOf(el){ return (el.textContent || '').replace(/[\s ​]+/g, ' ').trim(); }
 
   function tidyText(s){
@@ -406,8 +413,7 @@
       .replace(/[\t  ]{2,}/g, ' ')
       .replace(/ +([,.;:!?%)\]])/g, '$1')
       .replace(/([(\[]) +/g, '$1')
-      .replace(/([,;])(?=[A-Za-zÀ-ỹĐđ])/g, '$1 ')
-      .replace(/ ?-{2} ?/g, ' – ');
+      .replace(/([,;])(?=[A-Za-zÀ-ỹĐđ])/g, '$1 ');   // chỉ chỉnh khoảng trắng, không đổi ký tự nào
   }
 
   const DUP_RE = [/519\s*Kênh\s*Tân\s*H[oó]a/i, /0911[\s.]*65[\s.]*71[\s.]*71/, /tanphu\.igcschool\.edu\.vn/i, /fb\.com\/tanphu/i, /facebook\.com\/tanphu/i];
@@ -551,12 +557,6 @@
         const f = firstTextNode(el), m = f && f.nodeValue.match(/^\s*Điều\s+\d+\s*[.:]/);
         if (m) { const b = document.createElement('strong'); b.textContent = m[0]; f.nodeValue = f.nodeValue.slice(m[0].length); f.parentNode.insertBefore(b, f); }
       }
-      if (el.tagName === 'P' && t && /^[_\-–—=*\s]{3,}$/.test(t) && !el.querySelector('img')) {
-        const prev = el.previousElementSibling;
-        const hr = document.createElement('hr');
-        if (prev && (prev.classList.contains('align-center') || prev.matches('.doc-title,.doc-subtitle'))) hr.className = 'short';
-        el.replaceWith(hr);
-      }
     });
 
     // 4) tiêu đề tài liệu & tiêu đề tự nhận
@@ -592,7 +592,6 @@
       const last = titles[titles.length - 1];
       last.classList.add('title-gap');
       const nx = last.nextElementSibling;
-      if (o.preset === 'nd30' && last.classList.contains('doc-subtitle') && !(nx && nx.tagName === 'HR')) last.classList.add('has-rule');
     }
     // đoạn văn thân bài (để thụt đầu dòng)
     Array.from(wrap.children).forEach(el => {
@@ -661,7 +660,14 @@
 
   function splitTable(tb, content){
     const shell = tb.cloneNode(false);
-    if (tb.tHead) shell.appendChild(tb.tHead.cloneNode(true));
+    const firstSplit = !tb.hasAttribute('data-split');
+    if (tb.tHead) {
+      const h = tb.tHead.cloneNode(true); shell.appendChild(h);
+      // hàng tiêu đề lặp lại ở các trang sau được đánh dấu để bộ kiểm tra không đếm trùng
+      if (firstSplit) { h.removeAttribute('data-repeat'); tb.tHead.setAttribute('data-repeat', ''); }
+    }
+    tb.setAttribute('data-split', '');
+    shell.removeAttribute('data-split');
     const body = document.createElement('tbody'); shell.appendChild(body);
     content.appendChild(shell);
     const src = tb.tBodies[0]; if (!src) { shell.remove(); return null; }
@@ -671,7 +677,7 @@
       if (overflow(content)) { for (let i = g.length - 1; i >= 0; i--) src.insertBefore(g[i], src.firstChild); break; }
       moved++;
     }
-    if (!moved) { shell.remove(); return null; }
+    if (!moved) { shell.remove(); if (firstSplit) { tb.removeAttribute('data-split'); if (tb.tHead) tb.tHead.removeAttribute('data-repeat'); } return null; }
     if (!src.rows.length) return 'done';
     return tb;
   }
@@ -781,9 +787,23 @@
     // chờ ảnh trong tài liệu tải xong để đo chính xác
     await Promise.all(Array.from(wrap.querySelectorAll('img')).map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
     if (token !== renderToken) return;
+    const processedText = squash(wrap.textContent), processedWords = countWords(wrap.textContent);
     const n = paginate(Array.from(wrap.children), o);
     $('empty').style.display = 'none';
     $('printBtn').disabled = false;
+    // kiểm tra: chữ trên các trang phải trùng khớp từng ký tự với file Word (bỏ qua khoảng trắng)
+    const src = document.createElement('div'); src.innerHTML = sourceHtml;
+    const srcRaw = src.textContent.replace(new RegExp(MARK + '(?:center|right|justify|left|n\\d)' + MARK, 'g'), '');
+    const srcText = squash(srcRaw);
+    const pageText = squash(Array.from(pagesEl.querySelectorAll('.content')).map(c => {
+      const k = c.cloneNode(true); k.querySelectorAll('[data-repeat]').forEach(x => x.remove()); return k.textContent;
+    }).join(''));
+    const okLayout = pageText === processedText;
+    const okSource = processedText === srcText;
+    const chk = $('verify');
+    if (okLayout && okSource) { chk.className = 'verify ok'; chk.textContent = `✓ Nội dung giữ nguyên 100% (${countWords(srcRaw)} chữ)`; }
+    else if (okLayout && o.stripDup) { chk.className = 'verify warn'; chk.textContent = `Đã xoá phần trùng với nền theo lựa chọn (${countWords(srcRaw) - processedWords} chữ)`; }
+    else { chk.className = 'verify bad'; chk.textContent = '⚠ Phát hiện chênh lệch nội dung – vui lòng báo lại để sửa'; console.warn({srcText, processedText, pageText}); }
     $('status').textContent = `${docName} · ${n} trang A4`;
     applyZoom();
   }
@@ -830,7 +850,7 @@
   ['bodyFont','headFont','justify','tidy','dropEmpty','autoHead','tableHead','pageNo','stripDup','indent','navyHead'].forEach(id => $(id).addEventListener('change', schedule));
   const PRESETS = {
     modern: {bodyFont:'Be Vietnam Pro', headFont:'Be Vietnam Pro', fs:11, lh:1.45, justify:true, indent:false, navyHead:true},
-    nd30:   {bodyFont:'Times New Roman', headFont:'Times New Roman', fs:13, lh:1.3, justify:true, indent:true, navyHead:false, pageNo:true}
+    nd30:   {bodyFont:'Times New Roman', headFont:'Times New Roman', fs:13, lh:1.3, justify:true, indent:true, navyHead:false}
   };
   $('preset').addEventListener('change', () => {
     const pr = PRESETS[$('preset').value];
