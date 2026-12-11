@@ -70,6 +70,11 @@
 
   <fieldset>
     <legend>Tuỳ chọn</legend>
+    <label class="chk"><input type="checkbox" id="reserve" checked> <span><b>Chừa chỗ cho logo &amp; chân trang</b> – thu nhỏ đều trang gốc vừa vùng giữa, không để chữ đè lên logo</span></label>
+    <div class="crop" id="reserveBox">
+      <label>Chừa trên (mm) <input type="number" id="resTop" min="0" max="80" step="1" value="26"></label>
+      <label>Chừa dưới (mm) <input type="number" id="resBottom" min="0" max="80" step="1" value="14"></label>
+    </div>
     <label class="chk"><input type="checkbox" id="multiply"> Cho nền hiện xuyên qua vùng trắng của bản gốc
       <span style="color:#6b7385">(bật nếu bản gốc có nền trắng đặc che mất nền trường)</span></label>
     <p class="note">Che đầu trang / chân trang có sẵn trong bản gốc (mm, để 0 nếu không cần):</p>
@@ -115,7 +120,10 @@
       multiply: $('multiply').checked,
       cropTop: Math.max(0, parseFloat($('cropTop').value) || 0) * MM,
       cropBottom: Math.max(0, parseFloat($('cropBottom').value) || 0) * MM,
-      bgOnly1: $('bgOnly1').checked
+      bgOnly1: $('bgOnly1').checked,
+      reserve: $('reserve').checked,
+      resTop: Math.max(0, parseFloat($('resTop').value) || 0) * MM,
+      resBottom: Math.max(0, parseFloat($('resBottom').value) || 0) * MM
     };
   }
 
@@ -146,7 +154,13 @@
         if (!swap) { box.top -= o.cropTop; box.bottom += o.cropBottom; }
         const ep = await out.embedPage(sp, box);
         const blend = o.multiply ? BlendMode.Multiply : BlendMode.Normal;
-        if (!swap) {
+        if (!swap && o.reserve) {
+          // thu nhỏ đều (giữ tỉ lệ) cho vừa vùng giữa logo và chân trang, canh giữa ngang, sát vùng trên
+          const ah = H - o.resTop - o.resBottom;
+          const sc = Math.min(1, W / ep.width, ah / ep.height);
+          const dw = ep.width * sc, dh = ep.height * sc;
+          p.drawPage(ep, {x: (W - dw) / 2, y: H - o.resTop - dh, width: dw, height: dh, blendMode: blend});
+        } else if (!swap) {
           p.drawPage(ep, {x: box.left - mb.x, y: box.bottom - mb.y, width: ep.width, height: ep.height, blendMode: blend});
         } else {
           // trang xoay 90/270 độ: xoay lại cho đúng chiều đọc
@@ -163,7 +177,7 @@
       const p = out.addPage([W, H]);
       p.drawImage(bg, {x: 0, y: 0, width: W, height: H});
       // vùng an toàn giữa logo và chân trang
-      const L = 12 * MM, R = 12 * MM, T = 27 * MM, B = 22 * MM;
+      const L = 12 * MM, R = 12 * MM, T = Math.max(o.resTop, 24 * MM), B = Math.max(o.resBottom, 14 * MM);
       const bw = W - L - R, bh = H - T - B;
       const s = Math.min(bw / w, bh / h);
       const dw = w * s, dh = h * s;
@@ -280,8 +294,9 @@
       if (selected && selected.url) select(selected); update();
     });
   }, 250); };
-  ['multiply','bgOnly1'].forEach(id => $(id).addEventListener('change', rebuild));
-  ['cropTop','cropBottom'].forEach(id => $(id).addEventListener('input', rebuild));
+  ['multiply','bgOnly1','reserve'].forEach(id => $(id).addEventListener('change', rebuild));
+  $('reserve').addEventListener('change', () => { $('reserveBox').style.opacity = $('reserve').checked ? 1 : .4; });
+  ['cropTop','cropBottom','resTop','resBottom'].forEach(id => $(id).addEventListener('input', rebuild));
 
   const drop = $('drop'), input = $('file');
   drop.addEventListener('click', () => input.click());
