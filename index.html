@@ -172,21 +172,69 @@
     }
   }
 
+  /* Tự chia trang cho file không lưu chỗ ngắt trang (vd. xuất từ Google Docs):
+     chuyển nguyên đoạn / nguyên hàng bảng sang trang sau, không cắt hay đổi chữ. */
+  function moveLastRow(tb, nart){
+    let nt = nart.firstElementChild;
+    if (!nt || nt.dataset.contOf !== tb.dataset.tid) {
+      nt = tb.cloneNode(false); nt.dataset.contOf = tb.dataset.tid; nt.removeAttribute('data-tid');
+      const cg = tb.querySelector(':scope > colgroup'); if (cg) nt.appendChild(cg.cloneNode(true));
+      if (tb.tBodies.length) nt.appendChild(document.createElement('tbody'));
+      nart.insertBefore(nt, nart.firstChild);
+    }
+    const row = tb.rows[tb.rows.length - 1];
+    const box = nt.tBodies[0] || nt;
+    const firstRow = box.querySelector(':scope > tr');
+    box.insertBefore(row, firstRow);
+  }
+  let tidSeq = 0;
+  function splitSection(sec, ph){
+    let guard = 0, added = 0;
+    const tall = s => s.offsetHeight > ph + 1;
+    while (tall(sec) && guard++ < 500) {
+      const art = sec.querySelector(':scope > article');
+      if (!art || !art.children.length) break;
+      const nsec = sec.cloneNode(false); nsec.classList.add('auto-page');
+      const nart = art.cloneNode(false);
+      sec.querySelectorAll(':scope > header').forEach(h => nsec.appendChild(h.cloneNode(true)));
+      nsec.appendChild(nart);
+      sec.querySelectorAll(':scope > footer').forEach(f => nsec.appendChild(f.cloneNode(true)));
+      sec.after(nsec);
+      let g2 = 0;
+      while (tall(sec) && g2++ < 5000) {
+        const last = art.lastElementChild; if (!last) break;
+        if (last.tagName === 'TABLE' && last.rows.length > 1) {
+          if (!last.dataset.tid) last.dataset.tid = 't' + (++tidSeq);
+          moveLastRow(last, nart);
+        } else if (art.children.length > 1) nart.insertBefore(last, nart.firstChild);
+        else break;                                    // một khối lớn hơn cả trang: để nguyên
+      }
+      if (!nart.children.length) { nsec.remove(); break; }
+      added++; sec = nsec;
+    }
+    return added;
+  }
+
   function checkItem(it){
-    const pages = Array.from(it.block.querySelectorAll('section'));
-    it.pages = pages.length; it.warns = [];
+    let pages = Array.from(it.block.querySelectorAll('section'));
+    it.warns = [];
+    let added = 0;
+    pages.forEach(s => { added += splitSection(s, s.offsetWidth * 297 / 210); });
+    pages = Array.from(it.block.querySelectorAll('section'));
+    it.pages = pages.length;
     let long = 0, minTop = Infinity, minBot = Infinity, notA4 = false;
     pages.forEach(s => {
       const w = s.offsetWidth, h = s.offsetHeight;
       if (Math.abs(w - 210 * MM) > 3) notA4 = true;
       const ph = w * 297 / 210;
-      if (h > ph + 3) { long++; s.classList.add('too-long'); s.style.minHeight = (Math.ceil(h / ph) * ph) + 'px'; }  // nền phủ kín cả trang tràn
+      if (h > ph + 3) { long++; s.classList.add('too-long'); }
       const cs = getComputedStyle(s);
       minTop = Math.min(minTop, parseFloat(cs.paddingTop) / MM);
       minBot = Math.min(minBot, parseFloat(cs.paddingBottom) / MM);
     });
     if (notA4) it.warns.push('Khổ giấy trong Word không phải A4 – nền sẽ bị co giãn.');
-    if (long) it.warns.push(`${long} trang dài hơn khổ A4 (viền vàng). Mở file bằng Word, bấm Lưu (Ctrl+S) rồi tải lên lại để giữ đúng chỗ ngắt trang.`);
+    if (added) it.warns.push(`File không lưu chỗ ngắt trang nên app tự chia thêm ${added} trang. Muốn ngắt trang giống hệt Word: mở file bằng Word, bấm Lưu (Ctrl+S) rồi tải lại.`);
+    if (long) it.warns.push(`${long} trang có khối (bảng / hình) lớn hơn cả trang A4 (viền vàng).`);
     if (minTop < 24) it.warns.push(`Lề trên trong Word ${minTop.toFixed(0)} mm – chữ có thể đè lên logo (nên ≥ 25 mm).`);
     if (minBot < 14) it.warns.push(`Lề dưới trong Word ${minBot.toFixed(0)} mm – chữ có thể đè lên chân trang (nên ≥ 15 mm).`);
   }
