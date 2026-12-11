@@ -16,6 +16,16 @@ File được xử lý hoàn toàn trên máy, không tải lên đâu. Cần m�
 
 ## Ứng dụng làm gì với file Word
 
+- **Bỏ** đầu trang (header), chân trang (footer) của file Word, cùng các thông tin trùng với nền
+  dán trong thân bài: logo, tên trường ở đầu, địa chỉ / hotline / website / fanpage, số trang gõ tay.
+- **Giữ đúng số thứ tự tự động** của Word (I., II., 1., 2., a), b), 1.1.…) bằng cách chuyển thành chữ.
+- Hai kiểu trình bày:
+  - *Hiện đại – theo mẫu biểu phí*: Be Vietnam Pro 11 pt, tiêu đề xanh navy.
+  - *Đúng thể thức văn bản hành chính (NĐ 30/2020/NĐ-CP)*: Times New Roman 13 pt, lề trái 30 mm,
+    phải 18 mm, thụt đầu dòng 1,27 cm, cách đoạn 6 pt, căn đều, chữ đen; khối quốc hiệu – tiêu ngữ,
+    tên cơ quan, số ký hiệu, địa danh ngày tháng, tên loại & trích yếu, nơi nhận, chức vụ và người ký
+    được trình bày theo thể thức; số trang ở giữa lề trên từ trang 2.
+
 - Giữ: tiêu đề, đoạn văn, in đậm / nghiêng / gạch chân, danh sách gạch đầu dòng & đánh số,
   bảng (kể cả ô gộp), hình ảnh, liên kết, căn giữa / căn phải.
 - Chỉnh lại: một kiểu chữ thống nhất, cỡ chữ & khoảng cách đều, tiêu đề màu xanh navy của mẫu,

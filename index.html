@@ -20,6 +20,10 @@
     --fs:11pt;
     --lh:1.45;
     --align:justify;
+    --ml:17mm; --mr:17mm;
+    --hc:var(--navy);
+    --pgap:.5em;
+    --indent:0;
   }
   *{box-sizing:border-box}
   html,body{margin:0;height:100%}
@@ -68,20 +72,53 @@
   /* ---------- A4 page ---------- */
   .page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#f5fbfe;box-shadow:0 4px 18px rgba(20,35,80,.18);flex:none}
   .page > img.bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
-  .page .content{position:absolute;left:17mm;right:17mm;top:27mm;height:247mm;overflow:hidden;display:flow-root}
+  .page .content{position:absolute;left:var(--ml);right:var(--mr);top:27mm;height:247mm;overflow:hidden;display:flow-root}
   .page .pno{position:absolute;right:17mm;bottom:15.5mm;font:8pt var(--body-font),sans-serif;color:#5c6b8a}
 
   /* ---------- Document typography ---------- */
   .doc{font-family:var(--body-font),'Be Vietnam Pro',Arial,sans-serif;font-size:var(--fs);line-height:var(--lh);color:var(--ink);text-align:var(--align);hyphens:manual;overflow-wrap:break-word;font-kerning:normal;text-rendering:optimizeLegibility}
   .doc > :first-child{margin-top:0}
   .doc > :last-child{margin-bottom:0}
-  .doc p{margin:0 0 .5em}
-  .doc p.cont{margin-top:0}
-  .doc h1,.doc h2,.doc h3,.doc h4,.doc h5,.doc h6,.doc .doc-title,.doc .pseudo-heading{font-family:var(--head-font),var(--body-font),sans-serif;color:var(--navy);text-align:left;line-height:1.3}
+  .doc p{margin:0 0 var(--pgap)}
+  .doc p.body{text-indent:var(--indent)}
+  .doc p.cont{margin-top:0;text-indent:0}
+  .doc p.numbered{padding-left:calc(var(--nl,0) * 1.25em + 1.7em);text-indent:-1.7em}
+  html.nd30 .doc p.numbered{padding-left:0;text-indent:var(--indent)}
+  html.nd30 .doc p.numbered.pseudo-heading{text-indent:var(--indent)}
+  .doc h1,.doc h2,.doc h3,.doc h4,.doc h5,.doc h6,.doc .doc-title,.doc .pseudo-heading{font-family:var(--head-font),var(--body-font),sans-serif;color:var(--hc);text-align:left;line-height:1.3}
   .doc .doc-title{font-size:calc(var(--fs) * 1.75);font-weight:700;text-align:center !important;margin:0 0 .15em;letter-spacing:.005em;text-transform:none}
   .doc .doc-title + .doc-title{margin-top:0}
-  .doc .doc-subtitle{font-family:var(--head-font),var(--body-font),sans-serif;font-size:calc(var(--fs) * 1.2);font-weight:600;color:var(--navy);text-align:center;margin:0 0 .9em}
+  .doc .doc-subtitle{font-family:var(--head-font),var(--body-font),sans-serif;font-size:calc(var(--fs) * 1.2);font-weight:700;color:var(--hc);text-align:center;margin:0 0 .9em}
+  .doc .doc-subtitle.has-rule::after{content:"";display:block;width:28%;margin:.35em auto 0;border-top:1px solid currentColor}
+  .doc hr.short{width:28%;margin:-.4em auto .9em;border-top-color:var(--ink)}
+  .doc .pseudo-heading.lvl1{text-transform:uppercase}
+  .doc .pseudo-heading.sec{text-align:center;text-transform:uppercase}
+  .doc .date-line{font-style:italic}
+  .doc .noi-nhan,.doc .noi-nhan *{font-size:calc(var(--fs) * .92)}
+  .doc .noi-nhan-list,.doc .noi-nhan-list *{font-size:calc(var(--fs) * .85);text-align:left}
+  .doc table.layout{background:transparent;margin:0 0 1em;font-size:var(--fs)}
+  .doc table.layout td,.doc table.layout th{border:none !important;background:transparent !important;color:var(--ink) !important;vertical-align:top;padding:0 .3em;text-align:center;white-space:normal;font-weight:inherit}
+  .doc table.layout td p,.doc table.layout th p{margin:0;text-indent:0;text-align:center}
+  .doc table.layout.qh td{font-size:calc(var(--fs) * .95)}
+  .doc table.layout .qh-line{font-weight:700;white-space:nowrap;font-size:calc(var(--fs) * .88);letter-spacing:-.005em}
+  .doc table.layout .tn-line{font-weight:700}
+  .doc table.layout .tn-line::after,.doc table.layout .org-line::after{content:"";display:block;width:45%;margin:.15em auto .35em;border-top:1px solid currentColor}
+  .doc table.layout .org-line{font-weight:700;white-space:nowrap;font-size:calc(var(--fs) * .88)}
+  .doc table.layout.qh td{padding:0}
+  .doc table.layout .sign-title{font-weight:700}
+  .doc table.layout .signer-name{font-weight:700;margin-top:4.2em}
+  .doc table.layout.sign{margin-top:1.2em}
+  .doc table.layout.sign td.left,.doc table.layout.sign td.left p{text-align:left}
+  /* thể thức NĐ 30/2020 */
+  html.nd30 .doc .doc-title{font-size:calc(var(--fs) * 1.08);text-transform:uppercase;margin-top:.6em}
+  html.nd30 .doc .doc-subtitle{font-size:var(--fs);margin-bottom:1em}
+  html.nd30 .doc h1{font-size:calc(var(--fs) * 1.04);text-transform:uppercase}
+  html.nd30 .doc h2,html.nd30 .doc h3{font-size:var(--fs)}
+  html.nd30 .doc .pseudo-heading{margin:.5em 0 .3em}
+  html.nd30 .doc .pseudo-heading.body{text-indent:var(--indent)}
+  html.nd30 .page .pno{top:9mm;bottom:auto;left:0;right:0;text-align:center;font-size:11pt;color:var(--ink)}
   .doc .title-gap{margin-bottom:1em}
+  .doc .doc-title{color:var(--hc)}
   .doc h1{font-size:calc(var(--fs) * 1.32);font-weight:700;margin:1em 0 .45em;text-transform:uppercase;letter-spacing:.01em}
   .doc h2{font-size:calc(var(--fs) * 1.16);font-weight:700;margin:.95em 0 .4em}
   .doc h3{font-size:calc(var(--fs) * 1.06);font-weight:700;margin:.85em 0 .35em}
@@ -105,6 +142,9 @@
   .doc ul > li::before{content:"";position:absolute;left:-1em;top:calc(var(--lh) * .5em - .19em);width:.38em;height:.38em;border-radius:50%;background:var(--navy)}
   .doc ul ul > li::before{background:transparent;border:1.3px solid var(--navy);width:.36em;height:.36em}
   .doc ul ul ul > li::before{border:none;border-radius:0;background:var(--navy);height:.11em;width:.5em;top:calc(var(--lh) * .5em - .04em)}
+  html.nd30 .doc ul > li::before,html.nd30 .doc ul ul > li::before,html.nd30 .doc ul ul ul > li::before{content:"–";background:none;border:none;border-radius:0;width:auto;height:auto;top:0;left:-1.1em;color:var(--ink)}
+  html.nd30 .doc ul ul > li::before{content:"+"}
+  html.nd30 .doc ul{padding-left:calc(var(--indent) + .4em)}
   .doc ol{list-style:decimal}
   .doc ol ol{list-style:lower-alpha}
   .doc ol ol ol{list-style:lower-roman}
@@ -163,6 +203,16 @@
   <p class="file-name" id="fileName"></p>
 
   <fieldset>
+    <legend>Kiểu trình bày</legend>
+    <label class="row">
+      <select id="preset">
+        <option value="modern">Hiện đại – theo mẫu biểu phí</option>
+        <option value="nd30">Đúng thể thức văn bản hành chính (NĐ 30/2020)</option>
+      </select>
+    </label>
+  </fieldset>
+
+  <fieldset>
     <legend>Kiểu chữ</legend>
     <label class="row">Font nội dung
       <select id="bodyFont"></select>
@@ -181,7 +231,10 @@
 
   <fieldset>
     <legend>Trình bày</legend>
+    <label class="chk"><input type="checkbox" id="stripDup" checked> Bỏ đầu trang, chân trang &amp; thông tin trùng với nền (logo, tên trường, địa chỉ, số trang)</label>
     <label class="chk"><input type="checkbox" id="justify" checked> Căn đều hai bên đoạn văn</label>
+    <label class="chk"><input type="checkbox" id="indent"> Thụt đầu dòng đoạn văn (1,27 cm)</label>
+    <label class="chk"><input type="checkbox" id="navyHead" checked> Tiêu đề màu xanh navy</label>
     <label class="chk"><input type="checkbox" id="tidy" checked> Chuẩn hoá khoảng trắng &amp; dấu câu</label>
     <label class="chk"><input type="checkbox" id="dropEmpty" checked> Bỏ dòng trống thừa</label>
     <label class="chk"><input type="checkbox" id="autoHead" checked> Tự nhận dòng in đậm ngắn là tiêu đề</label>
@@ -209,7 +262,7 @@
   </div>
 </main>
 
-<script src="vendor/mammoth.browser.min.js"></script>
+<script src="vendor/mammoth.browser.js"></script>
 <script>
 (function(){
   'use strict';
@@ -250,7 +303,8 @@
       bodyFont: $('bodyFont').value, headFont: $('headFont').value,
       fs: parseFloat($('fs').value), lh: parseFloat($('lh').value),
       justify: $('justify').checked, tidy: $('tidy').checked, dropEmpty: $('dropEmpty').checked,
-      autoHead: $('autoHead').checked, tableHead: $('tableHead').checked, pageNo: $('pageNo').checked
+      autoHead: $('autoHead').checked, tableHead: $('tableHead').checked, pageNo: $('pageNo').checked,
+      preset: $('preset').value, stripDup: $('stripDup').checked, indent: $('indent').checked, navyHead: $('navyHead').checked
     };
   }
   function applyVars(o){
@@ -260,6 +314,13 @@
     root.style.setProperty('--fs', o.fs + 'pt');
     root.style.setProperty('--lh', o.lh);
     root.style.setProperty('--align', o.justify ? 'justify' : 'left');
+    const nd = o.preset === 'nd30';
+    root.classList.toggle('nd30', nd);
+    root.style.setProperty('--ml', nd ? '30mm' : '17mm');
+    root.style.setProperty('--mr', nd ? '18mm' : '17mm');
+    root.style.setProperty('--pgap', nd ? '6pt' : '.5em');
+    root.style.setProperty('--indent', o.indent ? '1.27cm' : '0');
+    root.style.setProperty('--hc', o.navyHead ? 'var(--navy)' : 'var(--ink)');
     $('fsVal').textContent = o.fs + ' pt';
     $('lhVal').textContent = o.lh.toFixed(2);
     const fp = $('fontPreview');
@@ -275,7 +336,45 @@
     for (const c of (el.children || [])) { const t = firstText(c); if (t) return t; }
     return null;
   }
+  /* Số thứ tự tự động của Word (I., 1., a), 1.1.…) được chuyển thành chữ thật để không bị mất */
+  function toRoman(n){
+    const t = [[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];
+    let r = ''; for (const [v, c] of t) while (n >= v) { r += c; n -= v; } return r;
+  }
+  function toLetter(n){ let r = ''; while (n > 0) { n--; r = String.fromCharCode(97 + n % 26) + r; n = Math.floor(n / 26); } return r; }
+  function fmtNum(n, f){
+    switch (f) {
+      case 'upperRoman': return toRoman(n);
+      case 'lowerRoman': return toRoman(n).toLowerCase();
+      case 'upperLetter': return toLetter(n).toUpperCase();
+      case 'lowerLetter': return toLetter(n);
+      case 'decimalZero': return (n < 10 ? '0' : '') + n;
+      case 'none': return '';
+      default: return String(n);
+    }
+  }
+  function numberParagraph(p, counters){
+    const lv = p.numbering;
+    if (!lv || !lv.isOrdered || !lv.numFmt || lv.numFmt === 'bullet') return;
+    const t = firstText(p);
+    if (!t) return;                       // đoạn trống: Word cũng không hiện số có ý nghĩa
+    const key = lv.numId != null ? 'n' + lv.numId : lv.siblings;
+    let c = counters.get(key); if (!c) { c = {}; counters.set(key, c); }
+    const L = parseInt(lv.level, 10) || 0;
+    c[L] = c[L] == null ? lv.start : c[L] + 1;
+    Object.keys(c).forEach(k => { if (+k > L) delete c[k]; });
+    const sib = lv.siblings || {};
+    const tpl = lv.lvlText != null ? lv.lvlText : '%' + (L + 1) + '.';
+    const label = tpl.replace(/%(\d)/g, (_, d) => {
+      const k = +d - 1, info = sib[k] || lv;
+      const v = c[k] != null ? c[k] : (info.start || 1);
+      return fmtNum(v, (sib[k] || lv).numFmt);
+    }).trim();
+    p.numbering = null;                   // in như đoạn văn thường, số đã nằm trong chữ
+    t.value = MARK + 'n' + L + MARK + (label ? label + ' ' : '') + t.value;
+  }
   async function convertDocx(arrayBuffer){
+    const counters = new Map();
     const result = await mammoth.convertToHtml({arrayBuffer}, {
       styleMap: [
         "u => u", "strike => s",
@@ -287,6 +386,7 @@
       ],
       includeDefaultStyleMap: true,
       transformDocument: mammoth.transforms.paragraph(p => {
+        numberParagraph(p, counters);
         const a = ALIGN[p.alignment];
         if (a) { const t = firstText(p); if (t) t.value = MARK + a + MARK + t.value; }
         return p;
@@ -307,8 +407,34 @@
       .replace(/ +([,.;:!?%)\]])/g, '$1')
       .replace(/([(\[]) +/g, '$1')
       .replace(/([,;])(?=[A-Za-zÀ-ỹĐđ])/g, '$1 ')
-      .replace(/([^.])\.{4,}/g, '$1…')
       .replace(/ ?-{2} ?/g, ' – ');
+  }
+
+  const DUP_RE = [/519\s*Kênh\s*Tân\s*H[oó]a/i, /0911[\s.]*65[\s.]*71[\s.]*71/, /tanphu\.igcschool\.edu\.vn/i, /fb\.com\/tanphu/i, /facebook\.com\/tanphu/i];
+  function stripDuplicates(wrap){
+    const kids = Array.from(wrap.children);
+    // số trang dán tay
+    kids.forEach(el => { if (el.tagName === 'P' && /^(trang\s*)?\d{1,3}(\s*(\/|of|trên)\s*\d{1,3})?$/i.test(textOf(el))) el.remove(); });
+    // địa chỉ, điện thoại, website, fanpage (đã có ở chân trang nền)
+    kids.forEach(el => {
+      if (!el.parentNode) return;
+      const t = textOf(el); if (!t) return;
+      const hits = DUP_RE.filter(r => r.test(t)).length;
+      if (!hits) return;
+      let rest = t; DUP_RE.forEach(r => rest = rest.replace(r, ''));
+      rest = rest.replace(/(phường|quận|thành phố|p\.|q\.|tp\.?)?\s*(tân\s*phú|hồ\s*chí\s*minh|hcm)/gi, '');
+      rest = rest.replace(/(địa chỉ|điện thoại|hotline|đt|tel|website|web|email|fanpage|facebook|fb|[:|•\-–,.\s\/()])/gi, '');
+      if (rest.length <= 12 || (el.tagName === 'TABLE' && hits >= 2 && t.length < 300)) el.remove();
+    });
+    // logo & tên trường ở đầu tài liệu (đã có ở đầu trang nền)
+    for (const el of Array.from(wrap.children).slice(0, 5)) {
+      const t = textOf(el);
+      if (el.tagName === 'P' && el.classList.contains('img-only')) { el.remove(); continue; }
+      if (el.tagName === 'P' && t.length <= 70 && /tân\s*phú/i.test(t) && /(trường|th\s*[-–]\s*thcs|igc|school)/i.test(t)) { el.remove(); continue; }
+      if (el.tagName === 'P' && /^(IGC\s*SCHOOL|IGC|TẬP ĐOÀN GIÁO DỤC IGC)$/i.test(t)) { el.remove(); continue; }
+      // bảng đầu trang chỉ chứa logo + tên trường (không phải quốc hiệu)
+      if (el.tagName === 'TABLE' && t.length <= 120 && /tân\s*phú/i.test(t) && !/CỘNG\s*H[OÒ]À/i.test(t) && el.rows.length <= 2) { el.remove(); continue; }
+    }
   }
 
   function process(html, o){
@@ -318,14 +444,15 @@
     // 1) căn lề lấy từ Word
     const walker = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT);
     const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
-    const re = new RegExp('^' + MARK + '(center|right|justify|left)' + MARK);
+    const re = new RegExp('^' + MARK + '(center|right|justify|left|n\\d)' + MARK);
     for (const t of texts) {
       let m;
       while ((m = t.nodeValue.match(re))) {
         t.nodeValue = t.nodeValue.slice(m[0].length);
         const blk = t.parentElement && t.parentElement.closest(BLOCK_SEL);
         if (blk && wrap.contains(blk)) {
-          if (m[1] === 'justify') { /* dùng thiết lập chung */ }
+          if (m[1][0] === 'n') { blk.classList.add('numbered'); blk.style.setProperty('--nl', m[1].slice(1)); }
+          else if (m[1] === 'justify') { /* dùng thiết lập chung */ }
           else if (m[1] === 'left') { if (!o.justify) blk.classList.add('align-left'); }
           else blk.classList.add('align-' + m[1]);
         }
@@ -358,6 +485,80 @@
     // ảnh đứng riêng
     wrap.querySelectorAll('p').forEach(p => { if (!textOf(p) && p.querySelector('img')) p.classList.add('img-only'); });
 
+    // 3b) bỏ thông tin trùng với nền (đầu trang / chân trang dán vào thân bài)
+    if (o.stripDup) stripDuplicates(wrap);
+
+    // 3c) bảng bố cục: quốc hiệu – tiêu ngữ, khối chữ ký / nơi nhận (không kẻ khung)
+    wrap.querySelectorAll('table').forEach(tb => {
+      const tx = textOf(tb);
+      if (/CỘNG\s*H[OÒ]À\s*XÃ\s*H[OỘ]I|Độc\s*lập\s*[-–—]\s*Tự\s*do/i.test(tx)) tb.classList.add('layout', 'qh');
+      else if (tb.rows.length <= 4 && (/Nơi\s*nhận/i.test(tx) || (tx.length < 400 && /(HIỆU TRƯỞNG|GIÁM ĐỐC|CHỦ TỊCH|TRƯỞNG BAN|TRƯỞNG PHÒNG|NGƯỜI LẬP|Người lập|KT\.|TM\.|Q\.)/.test(tx) && !/\d{3}[.,]\d{3}/.test(tx))))
+        tb.classList.add('layout', 'sign');
+      if (!tb.classList.contains('layout')) return;
+      tb.querySelectorAll('td,th').forEach(td => {
+        // tách mỗi dòng (xuống dòng bằng Shift+Enter) thành một đoạn riêng
+        Array.from(td.querySelectorAll('p')).forEach(p => {
+          if (!p.querySelector('br')) return;
+          const parts = p.innerHTML.split(/<br\s*\/?>/i);
+          parts.forEach(h => { const q = document.createElement('p'); q.className = p.className; q.innerHTML = h; p.parentNode.insertBefore(q, p); });
+          p.remove();
+        });
+        const ps = Array.from(td.querySelectorAll('p'));
+        const isUpper = t => t.length >= 3 && /\p{Lu}/u.test(t) && t === t.toLocaleUpperCase('vi');
+        let gap = false;
+        ps.forEach((p, i) => {
+          const t = textOf(p);
+          if (!t && !p.querySelector('img')) { gap = true; p.remove(); return; }
+          if (/CỘNG\s*H[OÒ]À\s*XÃ/i.test(t)) p.classList.add('qh-line');
+          else if (/^Độc\s*lập/i.test(t)) p.classList.add('tn-line');
+          else if (tb.classList.contains('sign') && isUpper(t)) p.classList.add('sign-title');
+          if (gap && tb.classList.contains('sign')) p.classList.add('signer-name');
+          gap = false;
+        });
+        if (tb.classList.contains('qh')) {
+          // tên cơ quan: dòng chữ in hoa cuối cùng của ô trái là tên trường (in đậm, có gạch dưới)
+          const up = Array.from(td.querySelectorAll('p')).filter(p => isUpper(textOf(p)) && !p.matches('.qh-line,.tn-line'));
+          if (up.length) up[up.length - 1].classList.add('org-line');
+        }
+        if (tb.classList.contains('sign')) {
+          const ps2 = Array.from(td.querySelectorAll('p'));
+          const last = ps2[ps2.length - 1];
+          if (last && !/Nơi\s*nhận|^[-–•+]/i.test(textOf(last)) && ps2.length > 1 && !ps2.some(q => /Nơi\s*nhận/i.test(textOf(q)))) last.classList.add('signer-name');
+          if (/Nơi\s*nhận/i.test(textOf(td))) td.classList.add('left');
+        }
+      });
+      if (tb.classList.contains('qh') && tb.rows[0] && tb.rows[0].cells.length === 2) {
+        tb.rows[0].cells[0].style.width = '44%';
+      }
+    });
+
+    // 3d) nơi nhận, dòng ngày tháng, "Điều n.", dòng gạch trang trí
+    const DATE_RE = /^[^,]{0,50},\s*ngày\s+\S{1,6}\s+tháng\s+\S{1,6}\s+năm\s+\S{0,6}\s*$/i;
+    wrap.querySelectorAll('p').forEach(p => {
+      const t = textOf(p);
+      if (DATE_RE.test(t)) p.classList.add('date-line');
+      if (/^Nơi\s*nhận\s*:?$/i.test(t)) {
+        p.classList.add('noi-nhan');
+        if (!p.querySelector('strong')) p.innerHTML = '<strong><em>' + p.innerHTML + '</em></strong>';
+        let n = p.nextElementSibling;
+        while (n && (n.tagName === 'UL' || n.tagName === 'OL' || (n.tagName === 'P' && /^[-–•+]/.test(textOf(n))))) { n.classList.add('noi-nhan-list'); n = n.nextElementSibling; }
+        if (p.parentElement && p.parentElement.closest('td')) p.parentElement.querySelectorAll('p').forEach(q => { if (q !== p) q.classList.add('noi-nhan-list'); });
+      }
+    });
+    Array.from(wrap.children).forEach(el => {
+      const t = textOf(el);
+      if (el.tagName === 'P' && /^Điều\s+\d+\s*[.:]/.test(t) && !el.querySelector('strong')) {
+        const f = firstTextNode(el), m = f && f.nodeValue.match(/^\s*Điều\s+\d+\s*[.:]/);
+        if (m) { const b = document.createElement('strong'); b.textContent = m[0]; f.nodeValue = f.nodeValue.slice(m[0].length); f.parentNode.insertBefore(b, f); }
+      }
+      if (el.tagName === 'P' && t && /^[_\-–—=*\s]{3,}$/.test(t) && !el.querySelector('img')) {
+        const prev = el.previousElementSibling;
+        const hr = document.createElement('hr');
+        if (prev && (prev.classList.contains('align-center') || prev.matches('.doc-title,.doc-subtitle'))) hr.className = 'short';
+        el.replaceWith(hr);
+      }
+    });
+
     // 4) tiêu đề tài liệu & tiêu đề tự nhận
     const top = Array.from(wrap.children);
     if (o.autoHead) {
@@ -365,24 +566,38 @@
         if (el.tagName !== 'P') return;
         const t = textOf(el); if (!t || t.length > 160) return;
         const strong = Array.from(el.querySelectorAll('strong,b')).map(textOf).join(' ').replace(/\s+/g,' ').trim();
-        if (strong.length && strong.replace(/\s/g,'').length >= t.replace(/\s/g,'').length - 1) el.classList.add('pseudo-heading');
+        const bold = strong.length && strong.replace(/\s/g,'').length >= t.replace(/\s/g,'').length - 1;
+        if (/^(PHẦN|CHƯƠNG)\s+([IVXLC]+|\d+|THỨ)/.test(t) && t.length <= 120) el.classList.add('pseudo-heading', 'sec');
+        else if (/^[IVXLC]{1,6}\s*[.\-–)]\s+\S/.test(t) && t.length <= 120 && !/[.;,]$/.test(t)) el.classList.add('pseudo-heading', 'lvl1');
+        else if (bold) el.classList.add('pseudo-heading');
       });
     }
     // tiêu đề: các dòng đầu được căn giữa & in đậm (hoặc style Title / Heading 1 căn giữa)
     let titleCount = 0;
     if (!wrap.querySelector('.doc-title')) {
-      for (const el of Array.from(wrap.children).slice(0, 4)) {
+      const kids = Array.from(wrap.children);
+      let i0 = 0; while (i0 < kids.length && (kids[i0].matches('table.layout,.date-line,hr') )) i0++;
+      for (const el of kids.slice(i0, i0 + 4)) {
         const isCenter = el.classList.contains('align-center');
         const isBold = el.classList.contains('pseudo-heading') || /^H[1-3]$/.test(el.tagName);
         if (isCenter && isBold && textOf(el).length <= 120) {
           const h = document.createElement(titleCount === 0 ? 'h1' : 'p');
-          h.className = 'doc-title'; h.innerHTML = el.innerHTML;
+          h.className = (titleCount > 0 && o.preset === 'nd30') ? 'doc-subtitle' : 'doc-title'; h.innerHTML = el.innerHTML;
           el.replaceWith(h); titleCount++;
         } else break;
       }
     }
-    const titles = wrap.querySelectorAll('.doc-title');
-    if (titles.length) titles[titles.length - 1].classList.add('title-gap');
+    const titles = wrap.querySelectorAll('.doc-title,.doc-subtitle');
+    if (titles.length) {
+      const last = titles[titles.length - 1];
+      last.classList.add('title-gap');
+      const nx = last.nextElementSibling;
+      if (o.preset === 'nd30' && last.classList.contains('doc-subtitle') && !(nx && nx.tagName === 'HR')) last.classList.add('has-rule');
+    }
+    // đoạn văn thân bài (để thụt đầu dòng)
+    Array.from(wrap.children).forEach(el => {
+      if (el.tagName === 'P' && !el.matches('.img-only,.doc-title,.doc-subtitle,.align-center,.align-right,.date-line,.noi-nhan,.noi-nhan-list,.sec')) el.classList.add('body');
+    });
     wrap.querySelectorAll('.doc-title,.doc-subtitle').forEach(el => el.classList.remove('align-center'));
     wrap.querySelectorAll(HEAD_SEL).forEach(el => el.classList.remove('align-justify'));
 
@@ -390,6 +605,7 @@
     wrap.querySelectorAll('table').forEach(tb => {
       let tbody = tb.tBodies[0];
       if (!tbody) { tbody = document.createElement('tbody'); Array.from(tb.rows).forEach(r => tbody.appendChild(r)); tb.appendChild(tbody); }
+      if (tb.classList.contains('layout')) return;
       if (!tb.tHead && o.tableHead && tbody.rows.length > 1) {
         const first = tbody.rows[0];
         // gom cả các hàng tiêu đề bị gộp ô (rowspan) vào thead
@@ -537,7 +753,11 @@
     const pages = pagesEl.querySelectorAll('.page');
     if (pages.length > 1) { const last = pages[pages.length - 1]; if (!last.querySelector('.content').children.length) last.remove(); }
     const all = pagesEl.querySelectorAll('.page');
-    if (o.pageNo) all.forEach((pg, i) => { const s = document.createElement('div'); s.className = 'pno'; s.textContent = `Trang ${i + 1}/${all.length}`; pg.appendChild(s); });
+    if (o.pageNo) all.forEach((pg, i) => {
+      if (o.preset === 'nd30' && i === 0) return;          // NĐ 30: đánh số từ trang 2, giữa lề trên
+      const s = document.createElement('div'); s.className = 'pno';
+      s.textContent = o.preset === 'nd30' ? String(i + 1) : `Trang ${i + 1}/${all.length}`; pg.appendChild(s);
+    });
     return all.length;
   }
 
@@ -607,7 +827,16 @@
   /* ---------- Controls ---------- */
   let t = null;
   const schedule = () => { applyVars(opts()); clearTimeout(t); t = setTimeout(render, 180); };
-  ['bodyFont','headFont','justify','tidy','dropEmpty','autoHead','tableHead','pageNo'].forEach(id => $(id).addEventListener('change', schedule));
+  ['bodyFont','headFont','justify','tidy','dropEmpty','autoHead','tableHead','pageNo','stripDup','indent','navyHead'].forEach(id => $(id).addEventListener('change', schedule));
+  const PRESETS = {
+    modern: {bodyFont:'Be Vietnam Pro', headFont:'Be Vietnam Pro', fs:11, lh:1.45, justify:true, indent:false, navyHead:true},
+    nd30:   {bodyFont:'Times New Roman', headFont:'Times New Roman', fs:13, lh:1.3, justify:true, indent:true, navyHead:false, pageNo:true}
+  };
+  $('preset').addEventListener('change', () => {
+    const pr = PRESETS[$('preset').value];
+    for (const k in pr) { const el = $(k); if (el.type === 'checkbox') el.checked = pr[k]; else el.value = pr[k]; }
+    schedule();
+  });
   ['fs','lh'].forEach(id => $(id).addEventListener('input', schedule));
 
   function applyZoom(){
