@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trình định dạng văn bản – Mẫu nền Tân Phú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Mulish:ital,wght@0,400;0,600;0,700;1,400&family=Nunito:ital,wght@0,400;0,600;0,700;1,400&family=Lexend:wght@400;500;600;700&family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Roboto+Slab:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<style>
+  :root{
+    --navy:#1f2b7b;
+    --navy-dark:#2c3279;
+    --sky:#e6f4fb;
+    --ink:#1d2333;
+    --line:#1f2b7b;
+    --ui-bg:#eef2f7;
+    --body-font:'Be Vietnam Pro';
+    --head-font:'Be Vietnam Pro';
+    --fs:11pt;
+    --lh:1.45;
+    --align:justify;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--ui-bg);display:flex;min-height:100vh}
+
+  /* ---------- Sidebar ---------- */
+  aside{width:320px;flex:none;background:#fff;border-right:1px solid #d9e0ea;padding:20px 18px 28px;overflow-y:auto;height:100vh;position:sticky;top:0}
+  aside h1{font-size:17px;margin:0 0 4px;color:var(--navy);line-height:1.3}
+  aside .sub{font-size:12.5px;color:#5b6475;margin:0 0 18px;line-height:1.45}
+  .drop{border:2px dashed #9fb0cf;border-radius:12px;padding:18px 12px;text-align:center;cursor:pointer;background:#f6f9fd;transition:.15s;font-size:13.5px;color:#3a4357}
+  .drop:hover,.drop.over{border-color:var(--navy);background:#eaf1fb}
+  .drop strong{color:var(--navy);display:block;font-size:14.5px;margin-bottom:4px}
+  .drop small{color:#6b7385}
+  .file-name{margin:10px 0 0;font-size:12.5px;color:#2d6a3e;word-break:break-all;min-height:1em}
+  .file-name.err{color:#b42318}
+  fieldset{border:none;padding:0;margin:20px 0 0}
+  legend{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#7a8396;margin-bottom:8px;padding:0}
+  label.row{display:flex;flex-direction:column;gap:5px;font-size:13px;margin-bottom:12px;color:#2b3242}
+  label.row span.val{float:right;color:var(--navy);font-weight:600}
+  select,input[type=range]{width:100%}
+  select{font:inherit;font-size:14px;padding:7px 8px;border:1px solid #c9d2e0;border-radius:8px;background:#fff;color:inherit}
+  input[type=range]{accent-color:var(--navy)}
+  label.chk{display:flex;align-items:flex-start;gap:8px;font-size:13px;margin-bottom:9px;cursor:pointer;line-height:1.35}
+  label.chk input{accent-color:var(--navy);margin-top:2px}
+  .font-preview{font-size:13px;color:#5b6475;margin:-4px 0 12px;padding:8px 10px;background:#f6f8fb;border-radius:8px;line-height:1.4}
+  .btns{display:flex;flex-direction:column;gap:8px;margin-top:22px}
+  button{font:inherit;font-size:14px;font-weight:600;border-radius:9px;padding:11px 14px;cursor:pointer;border:1px solid var(--navy);transition:.15s}
+  button.primary{background:var(--navy);color:#fff}
+  button.primary:hover{background:#16205f}
+  button.ghost{background:#fff;color:var(--navy)}
+  button.ghost:hover{background:#eef2fb}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  .hint{font-size:12px;color:#6b7385;line-height:1.5;margin-top:12px}
+
+  /* ---------- Preview ---------- */
+  main{flex:1;min-width:0;display:flex;flex-direction:column;height:100vh}
+  .toolbar{display:flex;align-items:center;gap:14px;padding:10px 20px;background:#fff;border-bottom:1px solid #d9e0ea;font-size:13px;color:#4a5263}
+  .toolbar input{width:140px}
+  .toolbar .grow{flex:1}
+  #status{color:#5b6475}
+  .viewport{flex:1;overflow:auto;padding:28px 0 60px}
+  #pages{transform-origin:top center;display:flex;flex-direction:column;align-items:center;gap:24px}
+  .empty{margin:12vh auto 0;max-width:460px;text-align:center;color:#5b6475;font-size:15px;line-height:1.6}
+  .empty b{color:var(--navy)}
+
+  /* ---------- A4 page ---------- */
+  .page{width:210mm;height:297mm;position:relative;overflow:hidden;background:#f5fbfe;box-shadow:0 4px 18px rgba(20,35,80,.18);flex:none}
+  .page > img.bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none}
+  .page .content{position:absolute;left:17mm;right:17mm;top:27mm;height:247mm;overflow:hidden;display:flow-root}
+  .page .pno{position:absolute;right:17mm;bottom:15.5mm;font:8pt var(--body-font),sans-serif;color:#5c6b8a}
+
+  /* ---------- Document typography ---------- */
+  .doc{font-family:var(--body-font),'Be Vietnam Pro',Arial,sans-serif;font-size:var(--fs);line-height:var(--lh);color:var(--ink);text-align:var(--align);hyphens:manual;overflow-wrap:break-word;font-kerning:normal;text-rendering:optimizeLegibility}
+  .doc > :first-child{margin-top:0}
+  .doc > :last-child{margin-bottom:0}
+  .doc p{margin:0 0 .5em}
+  .doc p.cont{margin-top:0}
+  .doc h1,.doc h2,.doc h3,.doc h4,.doc h5,.doc h6,.doc .doc-title,.doc .pseudo-heading{font-family:var(--head-font),var(--body-font),sans-serif;color:var(--navy);text-align:left;line-height:1.3}
+  .doc .doc-title{font-size:calc(var(--fs) * 1.75);font-weight:700;text-align:center !important;margin:0 0 .15em;letter-spacing:.005em;text-transform:none}
+  .doc .doc-title + .doc-title{margin-top:0}
+  .doc .doc-subtitle{font-family:var(--head-font),var(--body-font),sans-serif;font-size:calc(var(--fs) * 1.2);font-weight:600;color:var(--navy);text-align:center;margin:0 0 .9em}
+  .doc .title-gap{margin-bottom:1em}
+  .doc h1{font-size:calc(var(--fs) * 1.32);font-weight:700;margin:1em 0 .45em;text-transform:uppercase;letter-spacing:.01em}
+  .doc h2{font-size:calc(var(--fs) * 1.16);font-weight:700;margin:.95em 0 .4em}
+  .doc h3{font-size:calc(var(--fs) * 1.06);font-weight:700;margin:.85em 0 .35em}
+  .doc h4,.doc h5,.doc h6{font-size:var(--fs);font-weight:700;margin:.8em 0 .3em}
+  .doc .pseudo-heading{font-weight:700;margin:.85em 0 .35em}
+  .doc .pseudo-heading strong{font-weight:700}
+  .doc strong,.doc b{font-weight:700}
+  .doc em{font-style:italic}
+  .doc u{text-decoration-thickness:.06em;text-underline-offset:.15em}
+  .doc a{color:#1f5fbf;text-decoration:underline;text-underline-offset:.15em}
+  .doc .align-center{text-align:center}
+  .doc .align-right{text-align:right}
+  .doc .align-left{text-align:left}
+  .doc .align-justify{text-align:justify}
+  .doc ul,.doc ol{margin:0 0 .55em;padding-left:1.6em}
+  .doc li{margin:0 0 .25em;padding-left:.2em}
+  .doc li > p{margin:0}
+  .doc li > ul,.doc li > ol{margin:.25em 0 .1em}
+  .doc ul{list-style:none}
+  .doc ul > li{position:relative}
+  .doc ul > li::before{content:"";position:absolute;left:-1em;top:calc(var(--lh) * .5em - .19em);width:.38em;height:.38em;border-radius:50%;background:var(--navy)}
+  .doc ul ul > li::before{background:transparent;border:1.3px solid var(--navy);width:.36em;height:.36em}
+  .doc ul ul ul > li::before{border:none;border-radius:0;background:var(--navy);height:.11em;width:.5em;top:calc(var(--lh) * .5em - .04em)}
+  .doc ol{list-style:decimal}
+  .doc ol ol{list-style:lower-alpha}
+  .doc ol ol ol{list-style:lower-roman}
+  .doc ol > li::marker{color:var(--navy);font-weight:600}
+  .doc img{max-width:100%;max-height:235mm;height:auto;vertical-align:middle}
+  .doc p.img-only{text-align:center;margin:.5em 0 .7em}
+  .doc blockquote{margin:.6em 0;padding:.4em 1em;border-left:3px solid var(--navy);background:rgba(255,255,255,.6)}
+  .doc hr{border:none;border-top:1px solid #9fb0cf;margin:1em 0}
+  .doc sup,.doc sub{font-size:.72em;line-height:0}
+
+  .doc table{width:100%;border-collapse:collapse;margin:.4em 0 .9em;background:#fff;font-size:calc(var(--fs) * .93);line-height:1.38;text-align:left;page-break-inside:auto}
+  .doc th,.doc td{border:1px solid var(--line);padding:.42em .6em;vertical-align:middle}
+  .doc td p,.doc th p{margin:0 0 .2em;text-align:inherit}
+  .doc td > :last-child,.doc th > :last-child{margin-bottom:0}
+  .doc td ul,.doc td ol{margin:0;text-align:left}
+  .doc thead th,.doc thead td,.doc tr.head-row > *{background:var(--navy);color:#fff;font-weight:700;text-align:center;border-color:#fff;border-top-color:var(--navy);border-bottom-color:var(--navy)}
+  .doc thead tr > :first-child,.doc tr.head-row > :first-child{border-left-color:var(--navy)}
+  .doc thead tr > :last-child,.doc tr.head-row > :last-child{border-right-color:var(--navy)}
+  .doc thead th *,.doc tr.head-row > * *{color:#fff}
+  .doc table.plain thead th,.doc table.plain thead td{background:#eef4fb;color:var(--navy);border-color:var(--line)}
+  .doc table.plain thead th *{color:var(--navy)}
+  .doc tbody tr:nth-child(even) td{background:#f7fbfe}
+  .doc td.c{text-align:center}
+  .doc .nw{white-space:nowrap}
+  .doc td.num{text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+
+  /* ---------- Print ---------- */
+  @page{size:A4;margin:0}
+  @media print{
+    html,body{background:none;display:block;height:auto}
+    aside,.toolbar,.empty{display:none !important}
+    main{display:block;height:auto}
+    .viewport{overflow:visible;padding:0}
+    #pages{transform:none !important;display:block;gap:0}
+    .page{box-shadow:none;margin:0;break-after:page;page-break-after:always}
+    .page:last-child{break-after:auto;page-break-after:auto}
+    *{-webkit-print-color-adjust:exact !important;print-color-adjust:exact !important}
+  }
+  @media (max-width:820px){
+    body{flex-direction:column}
+    aside{width:auto;height:auto;position:static}
+    main{height:auto}
+  }
+</style>
+</head>
+<body>
+<aside>
+  <h1>Trình định dạng văn bản</h1>
+  <p class="sub">Tải file Word lên: nội dung được giữ nguyên, chữ được trình bày lại gọn đẹp trên nền mẫu của trường (logo, chân trang, tông màu).</p>
+
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Chọn file Word">
+    <strong>Chọn file Word (.docx)</strong>
+    hoặc kéo thả file vào đây<br><small>File được xử lý ngay trên máy, không gửi đi đâu</small>
+  </div>
+  <input type="file" id="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" hidden>
+  <p class="file-name" id="fileName"></p>
+
+  <fieldset>
+    <legend>Kiểu chữ</legend>
+    <label class="row">Font nội dung
+      <select id="bodyFont"></select>
+    </label>
+    <label class="row">Font tiêu đề
+      <select id="headFont"></select>
+    </label>
+    <div class="font-preview" id="fontPreview">Trường TH-THCS-THPT Tân Phú – Biểu phí năm học 2026 - 2027</div>
+    <label class="row"><span>Cỡ chữ <span class="val" id="fsVal">11 pt</span></span>
+      <input type="range" id="fs" min="9" max="14" step="0.5" value="11">
+    </label>
+    <label class="row"><span>Giãn dòng <span class="val" id="lhVal">1.45</span></span>
+      <input type="range" id="lh" min="1.15" max="1.9" step="0.05" value="1.45">
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Trình bày</legend>
+    <label class="chk"><input type="checkbox" id="justify" checked> Căn đều hai bên đoạn văn</label>
+    <label class="chk"><input type="checkbox" id="tidy" checked> Chuẩn hoá khoảng trắng &amp; dấu câu</label>
+    <label class="chk"><input type="checkbox" id="dropEmpty" checked> Bỏ dòng trống thừa</label>
+    <label class="chk"><input type="checkbox" id="autoHead" checked> Tự nhận dòng in đậm ngắn là tiêu đề</label>
+    <label class="chk"><input type="checkbox" id="tableHead" checked> Hàng đầu bảng là tiêu đề (nền xanh)</label>
+    <label class="chk"><input type="checkbox" id="pageNo"> Đánh số trang</label>
+  </fieldset>
+
+  <div class="btns">
+    <button class="primary" id="printBtn" disabled>In / Lưu thành PDF</button>
+    <button class="ghost" id="sampleBtn">Xem thử với nội dung mẫu</button>
+  </div>
+  <p class="hint">Khi lưu PDF: chọn máy in <b>“Lưu dưới dạng PDF”</b>, khổ <b>A4</b>, lề <b>Không có</b>, và bật <b>Đồ hoạ nền</b> nếu có tuỳ chọn này.</p>
+</aside>
+
+<main>
+  <div class="toolbar">
+    <span id="status">Chưa có tài liệu</span>
+    <span class="grow"></span>
+    <label>Thu phóng <input type="range" id="zoom" min="0.4" max="1.5" step="0.05" value="1"></label>
+    <span id="zoomVal">100%</span>
+  </div>
+  <div class="viewport" id="viewport">
+    <div class="empty" id="empty">Chọn một file <b>.docx</b> ở khung bên trái để bắt đầu,<br>hoặc bấm <b>“Xem thử với nội dung mẫu”</b>.</div>
+    <div id="pages"></div>
+  </div>
+</main>
+
+<script src="vendor/mammoth.browser.min.js"></script>
+<script>
+(function(){
+  'use strict';
+
+  const BG_SRC = 'assets/letterhead.jpg';
+  const FONTS = [
+    ['Be Vietnam Pro','sans'], ['Roboto','sans'], ['Inter','sans'], ['Montserrat','sans'],
+    ['Open Sans','sans'], ['Noto Sans','sans'], ['Mulish','sans'], ['Nunito','sans'], ['Lexend','sans'],
+    ['Arial','sans'], ['Noto Serif','serif'], ['Lora','serif'], ['Merriweather','serif'],
+    ['Roboto Slab','serif'], ['Playfair Display','serif'], ['Times New Roman','serif']
+  ];
+
+  const $ = id => document.getElementById(id);
+  const pagesEl = $('pages');
+  const root = document.documentElement;
+  let sourceHtml = null;   // HTML từ Word (chưa xử lý)
+  let docName = 'tai-lieu';
+  let renderToken = 0;
+
+  /* ---------- Font selectors ---------- */
+  for (const sel of [$('bodyFont'), $('headFont')]) {
+    const groups = {sans: 'Không chân (sans-serif)', serif: 'Có chân (serif)'};
+    for (const g of Object.keys(groups)) {
+      const og = document.createElement('optgroup'); og.label = groups[g];
+      FONTS.filter(f => f[1] === g).forEach(([name]) => {
+        const o = document.createElement('option'); o.value = name; o.textContent = name;
+        o.style.fontFamily = `'${name}'`; og.appendChild(o);
+      });
+      sel.appendChild(og);
+    }
+  }
+  $('bodyFont').value = 'Be Vietnam Pro';
+  $('headFont').value = 'Be Vietnam Pro';
+
+  /* ---------- Settings ---------- */
+  function opts(){
+    return {
+      bodyFont: $('bodyFont').value, headFont: $('headFont').value,
+      fs: parseFloat($('fs').value), lh: parseFloat($('lh').value),
+      justify: $('justify').checked, tidy: $('tidy').checked, dropEmpty: $('dropEmpty').checked,
+      autoHead: $('autoHead').checked, tableHead: $('tableHead').checked, pageNo: $('pageNo').checked
+    };
+  }
+  function applyVars(o){
+    const fam = n => `'${n}'`;
+    root.style.setProperty('--body-font', fam(o.bodyFont));
+    root.style.setProperty('--head-font', fam(o.headFont));
+    root.style.setProperty('--fs', o.fs + 'pt');
+    root.style.setProperty('--lh', o.lh);
+    root.style.setProperty('--align', o.justify ? 'justify' : 'left');
+    $('fsVal').textContent = o.fs + ' pt';
+    $('lhVal').textContent = o.lh.toFixed(2);
+    const fp = $('fontPreview');
+    fp.style.fontFamily = fam(o.bodyFont);
+  }
+
+  /* ---------- Word -> HTML ---------- */
+  const ALIGN = {center:'center', right:'right', end:'right', both:'justify', distribute:'justify', left:'left', start:'left'};
+  const MARK = '⁣';
+  function firstText(el){
+    if (!el) return null;
+    if (el.type === 'text') return el;
+    for (const c of (el.children || [])) { const t = firstText(c); if (t) return t; }
+    return null;
+  }
+  async function convertDocx(arrayBuffer){
+    const result = await mammoth.convertToHtml({arrayBuffer}, {
+      styleMap: [
+        "u => u", "strike => s",
+        "p[style-name='Title'] => h1.doc-title:fresh",
+        "p[style-name='Subtitle'] => p.doc-subtitle:fresh",
+        "p[style-name='Tiêu đề'] => h1.doc-title:fresh",
+        "p[style-name='Quote'] => blockquote > p:fresh",
+        "p[style-name='Intense Quote'] => blockquote > p:fresh"
+      ],
+      includeDefaultStyleMap: true,
+      transformDocument: mammoth.transforms.paragraph(p => {
+        const a = ALIGN[p.alignment];
+        if (a) { const t = firstText(p); if (t) t.value = MARK + a + MARK + t.value; }
+        return p;
+      })
+    });
+    return result.value;
+  }
+
+  /* ---------- Clean-up & styling ---------- */
+  const BLOCK_SEL = 'p,h1,h2,h3,h4,h5,h6,li,td,th,blockquote';
+  const HEAD_SEL = 'h1,h2,h3,h4,h5,h6,.pseudo-heading,.doc-title,.doc-subtitle';
+
+  function textOf(el){ return (el.textContent || '').replace(/[\s ​]+/g, ' ').trim(); }
+
+  function tidyText(s){
+    return s
+      .replace(/[\t  ]{2,}/g, ' ')
+      .replace(/ +([,.;:!?%)\]])/g, '$1')
+      .replace(/([(\[]) +/g, '$1')
+      .replace(/([,;])(?=[A-Za-zÀ-ỹĐđ])/g, '$1 ')
+      .replace(/([^.])\.{4,}/g, '$1…')
+      .replace(/ ?-{2} ?/g, ' – ');
+  }
+
+  function process(html, o){
+    const wrap = document.createElement('div');
+    wrap.innerHTML = html;
+
+    // 1) căn lề lấy từ Word
+    const walker = document.createTreeWalker(wrap, NodeFilter.SHOW_TEXT);
+    const texts = []; while (walker.nextNode()) texts.push(walker.currentNode);
+    const re = new RegExp('^' + MARK + '(center|right|justify|left)' + MARK);
+    for (const t of texts) {
+      let m;
+      while ((m = t.nodeValue.match(re))) {
+        t.nodeValue = t.nodeValue.slice(m[0].length);
+        const blk = t.parentElement && t.parentElement.closest(BLOCK_SEL);
+        if (blk && wrap.contains(blk)) {
+          if (m[1] === 'justify') { /* dùng thiết lập chung */ }
+          else if (m[1] === 'left') { if (!o.justify) blk.classList.add('align-left'); }
+          else blk.classList.add('align-' + m[1]);
+        }
+      }
+      if (t.nodeValue.indexOf(MARK) >= 0) t.nodeValue = t.nodeValue.split(MARK).join('');
+    }
+
+    // 2) chuẩn hoá chữ
+    if (o.tidy) {
+      for (const t of texts) {
+        if (t.parentElement && t.parentElement.closest('a')) continue;
+        t.nodeValue = tidyText(t.nodeValue);
+      }
+      // bỏ khoảng trắng đầu / cuối mỗi đoạn
+      wrap.querySelectorAll(BLOCK_SEL).forEach(b => {
+        const f = firstTextNode(b), l = lastTextNode(b);
+        if (f) f.nodeValue = f.nodeValue.replace(/^[\s ]+/, '');
+        if (l) l.nodeValue = l.nodeValue.replace(/[\s ]+$/, '');
+      });
+    }
+
+    // 3) dòng trống
+    if (o.dropEmpty) {
+      wrap.querySelectorAll('p').forEach(p => {
+        if (!textOf(p) && !p.querySelector('img,table,br + br')) {
+          if (!p.closest('td,th') || p.parentElement.children.length > 1) p.remove();
+        }
+      });
+    }
+    // ảnh đứng riêng
+    wrap.querySelectorAll('p').forEach(p => { if (!textOf(p) && p.querySelector('img')) p.classList.add('img-only'); });
+
+    // 4) tiêu đề tài liệu & tiêu đề tự nhận
+    const top = Array.from(wrap.children);
+    if (o.autoHead) {
+      top.forEach(el => {
+        if (el.tagName !== 'P') return;
+        const t = textOf(el); if (!t || t.length > 160) return;
+        const strong = Array.from(el.querySelectorAll('strong,b')).map(textOf).join(' ').replace(/\s+/g,' ').trim();
+        if (strong.length && strong.replace(/\s/g,'').length >= t.replace(/\s/g,'').length - 1) el.classList.add('pseudo-heading');
+      });
+    }
+    // tiêu đề: các dòng đầu được căn giữa & in đậm (hoặc style Title / Heading 1 căn giữa)
+    let titleCount = 0;
+    if (!wrap.querySelector('.doc-title')) {
+      for (const el of Array.from(wrap.children).slice(0, 4)) {
+        const isCenter = el.classList.contains('align-center');
+        const isBold = el.classList.contains('pseudo-heading') || /^H[1-3]$/.test(el.tagName);
+        if (isCenter && isBold && textOf(el).length <= 120) {
+          const h = document.createElement(titleCount === 0 ? 'h1' : 'p');
+          h.className = 'doc-title'; h.innerHTML = el.innerHTML;
+          el.replaceWith(h); titleCount++;
+        } else break;
+      }
+    }
+    const titles = wrap.querySelectorAll('.doc-title');
+    if (titles.length) titles[titles.length - 1].classList.add('title-gap');
+    wrap.querySelectorAll('.doc-title,.doc-subtitle').forEach(el => el.classList.remove('align-center'));
+    wrap.querySelectorAll(HEAD_SEL).forEach(el => el.classList.remove('align-justify'));
+
+    // 5) bảng
+    wrap.querySelectorAll('table').forEach(tb => {
+      let tbody = tb.tBodies[0];
+      if (!tbody) { tbody = document.createElement('tbody'); Array.from(tb.rows).forEach(r => tbody.appendChild(r)); tb.appendChild(tbody); }
+      if (!tb.tHead && o.tableHead && tbody.rows.length > 1) {
+        const first = tbody.rows[0];
+        // gom cả các hàng tiêu đề bị gộp ô (rowspan) vào thead
+        let span = 1; Array.from(first.cells).forEach(c => span = Math.max(span, c.rowSpan || 1));
+        if (span < tbody.rows.length) {
+          const thead = tb.createTHead();
+          for (let i = 0; i < span; i++) {
+            const r = tbody.rows[0];
+            Array.from(r.cells).forEach(c => { if (c.tagName === 'TD') { const th = document.createElement('th'); for (const a of c.attributes) th.setAttribute(a.name, a.value); th.innerHTML = c.innerHTML; c.replaceWith(th); } });
+            thead.appendChild(r);
+          }
+        }
+      }
+      if (!o.tableHead && tb.tHead) tb.classList.add('plain');
+      tb.querySelectorAll('tbody td').forEach(td => {
+        const t = textOf(td);
+        if (/^[-+]?[\d.,\s]+\s*(%|đ|₫|vnđ|vnd|VNĐ|VND)?(\s*\/\s*[\p{L} ]{1,12})?$/u.test(t) && /\d/.test(t)) td.classList.add('num');
+        else if (t.length <= 28 && !td.querySelector('ul,ol') && !td.querySelector('.align-left,.align-right')) td.classList.add('c');
+      });
+      tb.querySelectorAll('td,th').forEach(cell => { if (textOf(cell).length <= 12) cell.classList.add('nw'); });
+      // bỏ căn đều trong ô
+      tb.querySelectorAll('p').forEach(p => p.classList.remove('align-justify'));
+    });
+    return wrap;
+  }
+  function firstTextNode(el){ const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); return w.nextNode(); }
+  function lastTextNode(el){ const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n = null; while (w.nextNode()) n = w.currentNode; return n; }
+
+  /* ---------- Pagination ---------- */
+  function newPage(){
+    const page = document.createElement('section'); page.className = 'page';
+    const img = document.createElement('img'); img.className = 'bg'; img.src = BG_SRC; img.alt = ''; img.decoding = 'sync';
+    const content = document.createElement('div'); content.className = 'content doc';
+    page.append(img, content);
+    pagesEl.appendChild(page);
+    return content;
+  }
+  const overflow = c => c.scrollHeight > c.clientHeight + 0.5;
+  const isHeading = el => el && el.matches && el.matches(HEAD_SEL);
+
+  function rowGroups(tbody){
+    // nhóm các hàng dính nhau do gộp ô dọc
+    const rows = Array.from(tbody.rows), groups = [];
+    let i = 0;
+    while (i < rows.length) {
+      let end = i;
+      for (let k = i; k <= end; k++) Array.from(rows[k].cells).forEach(c => { end = Math.max(end, k + (c.rowSpan || 1) - 1); });
+      end = Math.min(end, rows.length - 1);
+      groups.push(rows.slice(i, end + 1)); i = end + 1;
+    }
+    return groups;
+  }
+
+  function splitTable(tb, content){
+    const shell = tb.cloneNode(false);
+    if (tb.tHead) shell.appendChild(tb.tHead.cloneNode(true));
+    const body = document.createElement('tbody'); shell.appendChild(body);
+    content.appendChild(shell);
+    const src = tb.tBodies[0]; if (!src) { shell.remove(); return null; }
+    let moved = 0;
+    for (const g of rowGroups(src)) {
+      g.forEach(r => body.appendChild(r));
+      if (overflow(content)) { for (let i = g.length - 1; i >= 0; i--) src.insertBefore(g[i], src.firstChild); break; }
+      moved++;
+    }
+    if (!moved) { shell.remove(); return null; }
+    if (!src.rows.length) return 'done';
+    return tb;
+  }
+
+  function splitList(list, content){
+    const shell = list.cloneNode(false); content.appendChild(shell);
+    let moved = 0;
+    while (list.firstElementChild) {
+      const li = list.firstElementChild; shell.appendChild(li);
+      if (overflow(content)) { list.insertBefore(li, list.firstElementChild); break; }
+      moved++;
+    }
+    if (!moved) { shell.remove(); return null; }
+    if (!list.firstElementChild) return 'done';
+    if (list.tagName === 'OL') list.setAttribute('start', (parseInt(list.getAttribute('start') || '1', 10) + moved));
+    return list;
+  }
+
+  function textPositions(el){
+    const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); const arr = []; let total = 0;
+    while (w.nextNode()) { arr.push([w.currentNode, total]); total += w.currentNode.nodeValue.length; }
+    return {arr, total};
+  }
+  function locate(info, k){
+    for (let i = info.arr.length - 1; i >= 0; i--) if (info.arr[i][1] <= k) return [info.arr[i][0], k - info.arr[i][1]];
+    return null;
+  }
+  function headPart(el, k){
+    const c = el.cloneNode(true); const info = textPositions(c); const loc = locate(info, k);
+    if (!loc) return c;
+    const r = document.createRange(); r.setStart(loc[0], loc[1]); r.setEndAfter(c.lastChild); r.deleteContents();
+    return c;
+  }
+  function splitParagraph(p, content){
+    const info = textPositions(p); if (info.total < 40) return null;
+    const full = info.arr.map(a => a[0].nodeValue).join('');
+    let lo = 0, hi = info.total, best = 0;
+    while (lo <= hi) {
+      const mid = (lo + hi) >> 1; const part = headPart(p, mid); content.appendChild(part);
+      const ok = !overflow(content); part.remove();
+      if (ok) { best = mid; lo = mid + 1; } else hi = mid - 1;
+    }
+    let cut = full.lastIndexOf(' ', best); if (cut <= 0) return null;
+    const first = headPart(p, cut); content.appendChild(first);
+    const r = document.createRange(); const loc = locate(info, cut + 1);
+    r.setStart(p.firstChild || p, 0); r.setEnd(loc[0], loc[1]); r.deleteContents();
+    p.classList.add('cont');
+    return p;
+  }
+
+  function trySplit(node, content){
+    if (node.tagName === 'TABLE') return splitTable(node, content);
+    if (node.tagName === 'UL' || node.tagName === 'OL') return splitList(node, content);
+    if (node.tagName === 'P' && !node.classList.contains('img-only') && !isHeading(node)) return splitParagraph(node, content);
+    return null;
+  }
+
+  function paginate(blocks, o){
+    pagesEl.innerHTML = '';
+    let content = newPage();
+    const queue = blocks.slice();
+    let guard = 0;
+    while (queue.length && guard++ < 20000) {
+      const node = queue.shift();
+      content.appendChild(node);
+      if (!overflow(content)) continue;
+      content.removeChild(node);
+      const res = trySplit(node, content);
+      if (res === 'done') continue;
+      if (res) { content = newPage(); queue.unshift(res); continue; }
+      if (!content.children.length) { content.appendChild(node); content = newPage(); continue; }
+      // giữ tiêu đề đi cùng nội dung phía sau
+      const carry = [];
+      while (content.children.length > 1 && isHeading(content.lastElementChild)) carry.unshift(content.lastElementChild);
+      carry.forEach(c => c.remove());
+      content = newPage();
+      queue.unshift(...carry, node);
+    }
+    // xoá trang trống cuối
+    const pages = pagesEl.querySelectorAll('.page');
+    if (pages.length > 1) { const last = pages[pages.length - 1]; if (!last.querySelector('.content').children.length) last.remove(); }
+    const all = pagesEl.querySelectorAll('.page');
+    if (o.pageNo) all.forEach((pg, i) => { const s = document.createElement('div'); s.className = 'pno'; s.textContent = `Trang ${i + 1}/${all.length}`; pg.appendChild(s); });
+    return all.length;
+  }
+
+  /* ---------- Render ---------- */
+  async function render(){
+    if (sourceHtml == null) return;
+    const token = ++renderToken;
+    const o = opts(); applyVars(o);
+    $('status').textContent = 'Đang trình bày…';
+    try {
+      await Promise.all([
+        document.fonts.load(`400 12pt '${o.bodyFont}'`, 'Tiếng Việt ắẳẵ'),
+        document.fonts.load(`700 12pt '${o.bodyFont}'`, 'Tiếng Việt ắẳẵ'),
+        document.fonts.load(`400 italic 12pt '${o.bodyFont}'`, 'Tiếng Việt'),
+        document.fonts.load(`700 12pt '${o.headFont}'`, 'Tiếng Việt ắẳẵ')
+      ]);
+      await waitImages();
+    } catch(e) {}
+    if (token !== renderToken) return;
+    const wrap = process(sourceHtml, o);
+    // chờ ảnh trong tài liệu tải xong để đo chính xác
+    await Promise.all(Array.from(wrap.querySelectorAll('img')).map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; })));
+    if (token !== renderToken) return;
+    const n = paginate(Array.from(wrap.children), o);
+    $('empty').style.display = 'none';
+    $('printBtn').disabled = false;
+    $('status').textContent = `${docName} · ${n} trang A4`;
+    applyZoom();
+  }
+  let bgReady = null;
+  function waitImages(){
+    if (!bgReady) bgReady = new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = BG_SRC; });
+    return bgReady;
+  }
+
+  /* ---------- File handling ---------- */
+  async function loadFile(file){
+    const fn = $('fileName'); fn.classList.remove('err');
+    if (!file) return;
+    if (!/\.docx$/i.test(file.name)) {
+      fn.classList.add('err');
+      fn.textContent = /\.doc$/i.test(file.name)
+        ? 'File .doc (Word 97-2003) chưa hỗ trợ. Hãy mở bằng Word và “Lưu thành” .docx rồi tải lại.'
+        : 'Vui lòng chọn file Word định dạng .docx';
+      return;
+    }
+    fn.textContent = 'Đang đọc ' + file.name + '…';
+    try {
+      const buf = await file.arrayBuffer();
+      sourceHtml = await convertDocx(buf);
+      docName = file.name.replace(/\.docx$/i, '');
+      fn.textContent = '✓ ' + file.name;
+      await render();
+    } catch (e) {
+      console.error(e);
+      fn.classList.add('err'); fn.textContent = 'Không đọc được file: ' + (e.message || e);
+    }
+  }
+  const drop = $('drop'), input = $('file');
+  drop.addEventListener('click', () => input.click());
+  drop.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); input.click(); } });
+  input.addEventListener('change', () => { loadFile(input.files[0]); input.value = ''; });
+  ['dragenter','dragover'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+  ['dragleave','drop'].forEach(ev => document.addEventListener(ev, e => { e.preventDefault(); if (ev === 'drop' || e.target === document.documentElement) drop.classList.remove('over'); }));
+  document.addEventListener('drop', e => { drop.classList.remove('over'); const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) loadFile(f); });
+
+  /* ---------- Controls ---------- */
+  let t = null;
+  const schedule = () => { applyVars(opts()); clearTimeout(t); t = setTimeout(render, 180); };
+  ['bodyFont','headFont','justify','tidy','dropEmpty','autoHead','tableHead','pageNo'].forEach(id => $(id).addEventListener('change', schedule));
+  ['fs','lh'].forEach(id => $(id).addEventListener('input', schedule));
+
+  function applyZoom(){
+    const z = parseFloat($('zoom').value);
+    $('zoomVal').textContent = Math.round(z * 100) + '%';
+    pagesEl.style.transform = `scale(${z})`;
+    // giữ chiều cao cuộn đúng khi thu phóng
+    pagesEl.style.marginBottom = (pagesEl.scrollHeight * (z - 1)) + 'px';
+  }
+  $('zoom').addEventListener('input', applyZoom);
+
+  $('printBtn').addEventListener('click', () => {
+    const old = document.title; document.title = docName;
+    window.print();
+    setTimeout(() => { document.title = old; }, 500);
+  });
+
+  $('sampleBtn').addEventListener('click', () => {
+    docName = 'Noi-dung-mau';
+    $('fileName').classList.remove('err'); $('fileName').textContent = 'Đang dùng nội dung mẫu';
+    sourceHtml = SAMPLE; render();
+  });
+
+  window.addEventListener('beforeprint', () => { pagesEl.style.transform = 'none'; pagesEl.style.marginBottom = '0'; });
+  window.addEventListener('afterprint', applyZoom);
+
+  applyVars(opts());
+
+  const c = (a) => MARK + 'center' + MARK + a;
+  const SAMPLE = `
+<p><strong>${c('BIỂU PHÍ NĂM HỌC 2026 - 2027')}</strong></p>
+<p><strong>${c('KHỐI 6')}</strong></p>
+<h1>I. Biểu phí</h1>
+<p><strong>1. Học phí &amp; các khoản phí (VNĐ)</strong></p>
+<ul><li><strong>Học phí:</strong> được tính trọn năm học ;  trọn gói các hoạt động trong chương trình chính khóa. CMHS có thể thanh toán theo các gói để được ưu đãi chiết khấu qui định tại Mục II của Biểu phí này.<ul><li>Đối với tiền ăn, trong trường hợp giá thực phẩm trên thị trường tăng do các yếu tố khách quan, nhà trường có thể điều chỉnh tiền ăn để đảm bảo chất lượng và dinh dưỡng bữa ăn; khi đó tiền ăn sẽ tăng tương ứng và sẽ thông báo đến phụ huynh trước ngày 20 hàng tháng cho tháng kế tiếp.</li><li>Đơn giá tiền ăn hiện tại (đã bao gồm trong biểu phí năm học/ tháng)<ul><li>Bán trú: <strong>580.000 vnđ/ tháng ~ 29.000 vnđ/ ngày</strong></li><li>Nội trú: <strong>1.620.000 vnđ/ tháng ~ 81.000 vnđ/ngày</strong></li></ul></li></ul></li><li>Thời gian học định hướng; Khóa hè tự chọn và các hoạt động ngoại khóa khác theo nhu cầu của Cha mẹ học sinh/Người giám hộ (CMHS) chưa bao gồm trong phí này.</li><li><strong>Đối với đợt thanh toán tháng 1&amp;2 sẽ thanh toán một lần vào tháng 1; tháng 4&amp;5 sẽ thanh toán một lần vào tháng 4.</strong></li></ul>
+<p><em>${MARK}right${MARK}Đơn vị tính: VNĐ</em></p>
+<table><tr><td><p><strong>Chế độ</strong></p></td><td><p><strong>Năm học</strong></p></td><td><p><strong>Gói năm học</strong></p><p><em>Đóng đến: 08/05/2026</em></p></td><td><p><strong>Gói năm học</strong></p><p><em>Đóng đến: 10/09/2026</em></p></td><td><p><strong>Gói học kỳ I</strong></p><p><em>Đóng đến: 10/09/2026</em></p></td><td><p><strong>Gói học kỳ II</strong></p><p><em>Đóng đến: 08/1/2027</em></p></td><td><p><strong>Đóng theo tháng</strong></p></td></tr>
+<tr><td><p><strong>Bán trú</strong></p></td><td><p>52,830,000</p></td><td><p>49,021,200</p></td><td><p>49,973,400</p></td><td><p>22,845,200</p></td><td><p>28,556,500</p></td><td><p><strong>5,870,000</strong></p></td></tr>
+<tr><td><p><strong>Nội trú</strong></p></td><td><p>88,470,000</p></td><td><p>83,019,600</p></td><td><p>84,382,200</p></td><td><p>38,411,600</p></td><td><p>48,014,500</p></td><td><p><strong>9,830,000</strong></p></td></tr></table>
+<p><strong>2. Các khoản phí khác (VND)</strong></p>
+<table><tr><td>Loại phí</td><td>Bậc học</td><td>Áp dụng cho học sinh bán trú</td><td>Áp dụng cho học sinh nội trú</td></tr>
+<tr><td>Lệ phí đầu năm</td><td rowspan="2">Khối 6</td><td>1,750,000đ/ năm</td><td>2,400,000đ/ năm</td></tr>
+<tr><td>Hoạt động ngoại khóa <em>(Tạm thu)</em></td><td colspan="2">4,188,000đ</td></tr>
+<tr><td>Chương trình Leader in Me</td><td rowspan="4">THCS-THPT</td><td colspan="2">2,200,000đ/ năm</td></tr>
+<tr><td>Phí ở lại thứ 7 &amp; Chủ Nhật</td><td colspan="2">346,000đ/ tuần</td></tr>
+<tr><td>Xe đưa rước</td><td colspan="2" rowspan="2">Công bố vào đầu năm học</td></tr>
+<tr><td>Sách ESL<br>Sách Anh văn tăng cường</td></tr></table>
+<p><strong>3. Phí thuộc đơn vị thứ 3</strong></p>
+<ul><li>Lệ phí dự thi và cấp chứng chỉ: các bài thi của tổ chức bên ngoài.</li></ul>
+<p><em>Đơn giá và thời điểm thu các loại phí này tùy thuộc vào yêu cầu đơn vị thứ 3 và sẽ được thông báo đến Cha mẹ học sinh/ Người giám hộ trước khi thực hiện.</em></p>
+<h1>II. Chính sách chiết khấu &amp; ưu đãi</h1>
+<p><strong>Chính sách gia đình có nhiều con đang học trong hệ thống trường học của Tập đoàn Giáo dục IGC</strong> <em>(Áp dụng cho học sinh đang được hưởng các chính sách cho anh chị em ruột trong cùng một gia đình và đang học tại Trường TH, THCS và THPT Tân Phú của năm học 2022 - 2023. Học sinh thứ 2 trở đi được tính dựa trên thứ tự nhập học vào các trường)</em></p>
+<ul><li>Gia đình có 02 con: giảm 4% học phí cho học sinh thứ 2.</li><li>Gia đình có 03 con: giảm 4% học phí cho học sinh thứ 2, giảm 8% học phí cho học sinh thứ 3.</li><li>Gia đình có 04 con: giảm 8% học phí cho học sinh thứ 2 trở đi.</li></ul>
+<p><strong>Lưu ý:</strong> Học sinh nhập học từ Năm học 2023 – 2024 trở về sau sẽ không áp dụng chính sách này.</p>
+<h1>III. Chính sách thu - hoàn trả các loại phí</h1>
+<p>Chính sách thu - hoàn các loại phí theo quy định hiện hành được đính kèm và công bố hàng năm trên hệ thống website của trường.</p>
+<h1>IV. Phương thức thanh toán</h1>
+<ul><li>Nhà trường sẽ không chịu trách nhiệm với những mất mát (nếu có) nếu CMHS không thanh toán đúng theo nội dung hướng dẫn này.</li><li>Các khoản phí thanh toán bằng VND. CMHS thanh toán qua Cổng thanh toán VNEdu hoặc bằng chuyển khoản vào số tài khoản/ mã QR bên dưới.</li></ul>
+<table><tr><td>Tên tài khoản: Trường TH, THCS và THPT Tân Phú</td></tr><tr><td><p>Ngân hàng: <strong>TNHH một thành viên HSBC (Việt Nam)</strong></p><p>Số tài khoản: <strong>899002497001</strong></p></td></tr><tr><td><p>Ngân hàng: <strong>TMCP Kỹ Thương Việt Nam – CN Gia Định</strong></p><p>Số tài khoản: <strong>1913 4762 7660 16</strong></p></td></tr></table>
+<p>Lệnh thanh toán cần ghi rõ nội dung <strong>[MSHS] - [Họ &amp; tên học sinh, lớp] - [Nội dung đóng phí]</strong></p>`;
+})();
+</script>
+</body>
+</html>
