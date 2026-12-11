@@ -1,4 +1,20 @@
-# Trình định dạng văn bản – Mẫu nền Tân Phú
+# Xuất PDF có nền – Tân Phú
+
+## `index.html` – Xuất PDF có nền (dùng chính)
+
+Tải lên **một hoặc nhiều file Word (.docx)** đã soạn chuẩn. App giữ nguyên câu chữ, font, cỡ chữ,
+lề, vị trí và chỗ ngắt trang như trong Word, chỉ đặt nền của trường (logo, chân trang, tông màu)
+phía sau mỗi trang, rồi xuất PDF:
+
+- **Xuất từng file thành PDF riêng**: hộp thoại in mở lần lượt cho từng file, tên PDF điền sẵn theo tên file Word.
+- **Gộp tất cả thành 1 PDF**.
+- Tuỳ chọn bỏ header / footer của file Word (mặc định bật, vì nền đã có đầu trang, chân trang).
+- Cảnh báo khi lề trên / dưới quá nhỏ (chữ có thể đè logo, chân trang), khi khổ giấy không phải A4,
+  hoặc khi file thiếu thông tin ngắt trang (mở bằng Word, bấm Lưu rồi tải lại).
+
+Máy người dùng cần có các font dùng trong file Word (Times New Roman, Arial… có sẵn trên Windows / macOS).
+
+## `dinh-dang.html` – Trình định dạng văn bản (dàn trang lại chữ)
 
 Ứng dụng web chạy ngay trong trình duyệt: tải file Word (`.docx`) lên, toàn bộ nội dung được giữ
 nguyên nhưng trình bày lại chữ cho gọn đẹp, đặt trên nền mẫu của trường (logo, chân trang, tông
@@ -6,7 +22,7 @@ màu xanh), chia trang A4 tự động và in / lưu thành PDF.
 
 ## Cách dùng
 
-1. Mở `index.html` bằng Chrome hoặc Edge (nhấp đúp là được, không cần cài đặt).
+1. Mở `dinh-dang.html` bằng Chrome hoặc Edge (nhấp đúp là được, không cần cài đặt).
 2. Bấm **Chọn file Word (.docx)** hoặc kéo thả file vào.
 3. Chọn **font nội dung**, **font tiêu đề**, cỡ chữ, giãn dòng và các tuỳ chọn trình bày.
 4. Bấm **In / Lưu thành PDF** → chọn “Lưu dưới dạng PDF”, khổ A4, lề *Không có*, bật *Đồ hoạ nền*.
@@ -36,7 +52,8 @@ File được xử lý hoàn toàn trên máy, không tải lên đâu. Cần m�
 
 ## Cấu trúc
 
-- `index.html` – toàn bộ ứng dụng
+- `index.html` – xuất PDF có nền, giữ nguyên bố cục Word (docx-preview 0.4.1, JSZip 3.10.2)
+- `dinh-dang.html` – trình định dạng văn bản
 - `assets/letterhead.jpg` – nền trang (300 dpi) tách từ file PDF biểu phí: logo, tên trường,
   dải màu, mây, chân trang
 - `vendor/mammoth.browser.min.js` – thư viện đọc `.docx` (mammoth 1.13.1, BSD-2-Clause)
